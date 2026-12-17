@@ -5,4 +5,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  preview: {
+    host: "0.0.0.0",
+    allowedHosts: ["shopsphere-e-commerce-storefront-2.onrender.com"],
+  },
 });
