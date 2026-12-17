@@ -1,171 +1,122 @@
-loShopSphere – Modern E-Commerce Storefront
+# ShopSphere – Modern E-Commerce Storefront
 
-ShopSphere is a modern, responsive e-commerce frontend built using React, TypeScript, and Vite. It provides a smooth and user-friendly shopping experience with product discovery, smart filtering, cart management, wishlist functionality, and a streamlined checkout process.
+ShopSphere is a modern, responsive e-commerce storefront built using React, TypeScript, and Vite. It delivers a smooth shopping experience with product discovery, search, filtering, cart management, wishlist functionality, and a streamlined checkout process.
 
-About the Project
+## About the Project
 
-Online shopping platforms often suffer from slow loading times, cluttered interfaces, and complicated checkout processes, especially on mobile devices.
+ShopSphere aims to make online shopping simple and intuitive through a clean interface, responsive layouts, and efficient product navigation.
 
-ShopSphere aims to solve these problems by providing a fast, responsive, and intuitive shopping experience that makes product discovery and purchasing simple.
+## Key Features
 
-Problem & Solution
+- Product browsing and discovery
+- Search, sorting, and category filters
+- Shopping cart management
+- Wishlist functionality
+- Checkout with form validation
+- Responsive mobile-first design
+- Dark and light mode
+- Loading skeletons and error states
+- Lazy loading and code splitting
+- Accessible UI and keyboard navigation
 
-Problem
+## Tech Stack
 
-- Slow-loading e-commerce websites.
-- Poor shopping experience on mobile devices.
-- Difficult product discovery and navigation.
-- Complicated checkout processes.
-- Inconsistent user interfaces.
+| Technology | Purpose |
+|---|---|
+| React | Frontend UI |
+| TypeScript | Type safety |
+| Vite | Development and build tool |
+| Tailwind CSS | Styling |
+| Redux Toolkit | State management |
+| React Query | Server-state management |
+| React Router | Navigation |
+| ESLint | Code quality |
 
-Solution
+## Project Structure
 
-ShopSphere addresses these challenges through:
-
-- A clean and responsive user interface.
-- Fast product browsing and filtering.
-- Easy cart and wishlist management.
-- Multi-step checkout with form validation.
-- Optimized page loading using lazy loading and code splitting.
-- Accessible components and keyboard navigation.
-
-Key Features
-
-- Product Browsing: Explore products through an organized interface.
-- Search & Filters: Search, sort, and filter products by category.
-- Shopping Cart: Add, remove, and manage cart items.
-- Wishlist: Save favorite products for later.
-- Checkout: Multi-step checkout with form validation.
-- Responsive Design: Optimized for mobile, tablet, and desktop.
-- Dark & Light Mode: Switch between different themes.
-- Loading States: Skeleton loaders for better user experience.
-- Error Handling: Meaningful error and empty states.
-- Performance Optimization: Lazy loading and code splitting.
-- Accessibility: Semantic HTML, ARIA labels, and keyboard navigation.
-
-Tech Stack
-
-Technology| Purpose
-React| Frontend UI development
-TypeScript| Type safety
-Vite| Development and build tool
-Tailwind CSS| Responsive styling
-Redux Toolkit| Global state management
-React Query| Server-state management
-ESLint| Code quality and linting
-
-Project Structure
-
+```text
 shopsphere/
 ├── public/
 ├── src/
 │   ├── assets/
 │   ├── components/
-│   ├── features/
+│   │   ├── cart/
+│   │   ├── layout/
+│   │   └── products/
+│   ├── context/
+│   ├── data/
 │   ├── hooks/
 │   ├── pages/
 │   ├── services/
 │   ├── types/
-│   ├── utils/
 │   ├── App.tsx
+│   ├── App.css
+│   ├── index.css
 │   └── main.tsx
 ├── index.html
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts
+```
 
-Getting Started
+## Getting Started
 
-Follow these steps to run the project locally.
-
-Prerequisites
+### Prerequisites
 
 - Node.js 18 or higher
 - npm
 
-1. Clone the Repository
+### Installation
 
-git clone https://github.com/YOUR-USERNAME/shopsphere.git
-
-2. Navigate to the Project
-
-cd shopsphere
-
-3. Install Dependencies
-
+```bash
+git clone https://github.com/mxhitsharmaa/ShopSphere-E-Commerce-Storefront.git
+cd ShopSphere-E-Commerce-Storefront
 npm install
+```
 
-4. Start Development Server
+### Development
 
+```bash
 npm run dev
+```
 
-Open the following URL in your browser:
+Open `http://localhost:5173` in your browser.
 
-http://localhost:5173
+### Available Scripts
 
-Available Scripts
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
+| `npm run start` | Start production preview server |
 
-Command| Description
-"npm run dev"| Start development server
-"npm run build"| Create production build
-"npm run preview"| Preview production build
-"npm run lint"| Run ESLint
+## Performance & Accessibility
 
-Architecture & Implementation
+- Code splitting and lazy loading
+- Responsive layouts
+- Semantic HTML
+- Keyboard navigation
+- Accessible UI components
+- Optimized production builds
 
-State Management
+## Future Improvements
 
-Redux Toolkit manages client-side application state, including cart, wishlist, filters, and theme preferences.
+- Backend API integration
+- User authentication
+- Payment gateway integration
+- Order history and tracking
+- Product reviews and ratings
+- Automated testing
 
-Server State
+## Project Links
 
-React Query manages server-side data fetching, caching, and synchronization.
+- **GitHub:** https://github.com/mxhitsharmaa/ShopSphere-E-Commerce-Storefront
+- **Live Demo:** Coming soon
 
-Performance Optimization
+## Author
 
-React Lazy and Suspense enable code splitting and reduce unnecessary initial loading.
-
-Responsive UI
-
-Tailwind CSS provides a mobile-first design approach for a consistent experience across different screen sizes.
-
-Accessibility
-
-Semantic HTML, ARIA attributes, keyboard navigation, and proper focus management help improve accessibility.
-
-Screenshots
-
-Add your project screenshots here.
-
-Home Page| Product Listing
-Add Screenshot| Add Screenshot
-
-Shopping Cart| Checkout
-Add Screenshot| Add Screenshot
-
-Future Improvements
-
-- Payment gateway integration.
-- User authentication and profiles.
-- Order history and tracking.
-- Product reviews and ratings.
-- Unit and end-to-end testing.
-- Backend API integration.
-
-Project Links
-
-- Live Demo: Add your deployed project link.
-- GitHub Repository: Add your repository link.
-
-Author
-
-Mohit Sharma
+**Mohit **
 
 Frontend Developer | New Delhi, India
-
-- GitHub: Add your GitHub profile link.
-- LinkedIn: Add your LinkedIn profile link.
-
----
-
-If you like this project, consider g
