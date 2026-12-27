@@ -33,24 +33,24 @@ const customerLinks = [
   ["My Cart", "/cart"],
   ["Track My Order", "/track-order"],
   ["Shipping Information", "/shipping"],
-  ["Returns & Refunds", "/returns"],
-  ["FAQs & Help", "/faq"],
+  ["Returns & Refunds", "/shipping"],
+  ["FAQs & Help", "/contact"],
 ];
 
 const companyLinks = [
   ["About ShopSphere", "/about"],
   ["Contact Us", "/contact"],
-  ["Our Story", "/our-story"],
-  ["Why ShopSphere?", "/why-shopsphere"],
-  ["Blog & Updates", "/blog"],
+  ["Our Story", "/about"],
+  ["Why ShopSphere?", "/about"],
+  ["Blog & Updates", "/about"],
 ];
 
 const policyLinks = [
-  ["Privacy Policy", "/privacy-policy"],
-  ["Terms & Conditions", "/terms"],
-  ["Refund Policy", "/refund-policy"],
-  ["Shipping Policy", "/shipping-policy"],
-  ["Cookie Policy", "/cookie-policy"],
+  ["Privacy Policy", "/about"],
+  ["Terms & Conditions", "/about"],
+  ["Refund Policy", "/shipping"],
+  ["Shipping Policy", "/shipping"],
+  ["Cookie Policy", "/about"],
 ];
 
 function Footer() {
@@ -72,12 +72,13 @@ function Footer() {
   const renderLinks = (links: string[][]) => (
     <ul className="min-w-0 space-y-3">
       {links.map(([label, to]) => (
-        <li key={to} className="min-w-0">
+        <li key={label} className="min-w-0">
           <Link
             to={to}
-            className="inline-block max-w-full break-words text-sm leading-6 text-white/65 transition-colors duration-200 hover:text-[#F58A1F]"
+            className="group inline-block max-w-full break-words text-sm leading-6 text-white/65 transition-all duration-200 ease-out hover:translate-x-1 hover:text-[#F58A1F] focus-visible:translate-x-1 focus-visible:text-[#F58A1F] focus-visible:outline-none"
           >
             {label}
+            <span className="relative block h-[1.5px] w-0 bg-[#F58A1F] transition-all duration-200 ease-out group-hover:w-full group-focus-visible:w-full" />
           </Link>
         </li>
       ))}
@@ -92,7 +93,7 @@ function Footer() {
             <Link
               to="/"
               aria-label="ShopSphere home"
-              className="inline-flex max-w-full items-center gap-3"
+              className="inline-flex max-w-full items-center gap-3 transition-transform duration-200 hover:scale-[1.02]"
             >
               <img
                 src="/shopsphere-logo.png"
@@ -118,10 +119,10 @@ function Footer() {
 
             <Link
               to="/shop"
-              className="mt-6 inline-flex max-w-full items-center justify-center gap-2 rounded-lg bg-[#E9D6B1] px-5 py-3 text-sm font-bold text-[#16264C] transition-colors hover:bg-[#F58A1F] hover:text-white"
+              className="mt-6 inline-flex max-w-full items-center justify-center gap-2 rounded-lg bg-[#E9D6B1] px-5 py-3 text-sm font-bold text-[#16264C] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F58A1F] hover:text-white hover:shadow-lg hover:shadow-[#F58A1F]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
             >
               Explore Collection
-              <ArrowRight size={17} className="shrink-0" />
+              <ArrowRight size={17} className="shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
 
             <div className="mt-8 flex min-w-0 flex-wrap gap-x-5 gap-y-4">
@@ -150,7 +151,7 @@ function Footer() {
                 <span className="min-w-0 break-words text-[10px] font-bold uppercase tracking-[2px] text-[#E9D6B1] sm:text-xs sm:tracking-[2.5px]">
                   Meet the Developer
                 </span>
-                <Code2 size={21} className="shrink-0 text-[#F58A1F]" />
+               
               </div>
 
               <div className="flex min-w-0 items-center gap-4">
@@ -180,24 +181,24 @@ function Footer() {
               <div className="mt-5 min-w-0 space-y-3">
                 <a
                   href={`mailto:${email}`}
-                  className="flex min-w-0 items-center gap-3 text-sm text-white/75 transition-colors hover:text-[#F58A1F]"
+                  className="group flex min-w-0 items-center gap-3 text-sm text-white/75 transition-all duration-200 hover:translate-x-1 hover:text-[#F58A1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
                 >
                   <Mail size={17} className="shrink-0 text-[#F58A1F]" />
                   <span className="min-w-0 break-all">{email}</span>
-                  <ArrowUpRight size={14} className="ml-auto shrink-0" />
+                  <ArrowUpRight size={14} className="ml-auto shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
 
                 <a
                   href="https://mohitttt.site.je"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex min-w-0 items-center gap-3 text-sm text-white/75 transition-colors hover:text-[#F58A1F]"
+                  className="group flex min-w-0 items-center gap-3 text-sm text-white/75 transition-all duration-200 hover:translate-x-1 hover:text-[#F58A1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
                 >
                   <Globe size={17} className="shrink-0 text-[#F58A1F]" />
                   <span className="min-w-0 break-words">
                     Portfolio Website
                   </span>
-                  <ArrowUpRight size={14} className="ml-auto shrink-0" />
+                  <ArrowUpRight size={14} className="ml-auto shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </div>
 
@@ -206,7 +207,7 @@ function Footer() {
                   href="https://github.com/mxhitttt"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-w-0 items-center gap-2 rounded-lg border border-white/15 px-3 py-2.5 text-xs font-semibold text-white/85 transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F]"
+                  className="inline-flex min-w-0 items-center gap-2 rounded-lg border border-white/15 px-3 py-2.5 text-xs font-semibold text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:shadow-md hover:shadow-[#F58A1F]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
                 >
                   <Code2 size={15} className="shrink-0" />
                   GitHub
@@ -217,7 +218,7 @@ function Footer() {
                   href="https://www.linkedin.com/in/mohit-sharma/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-w-0 items-center gap-2 rounded-lg border border-white/15 px-3 py-2.5 text-xs font-semibold text-white/85 transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F]"
+                  className="inline-flex min-w-0 items-center gap-2 rounded-lg border border-white/15 px-3 py-2.5 text-xs font-semibold text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:shadow-md hover:shadow-[#F58A1F]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
                 >
                   <UserRound size={15} className="shrink-0" />
                   LinkedIn
@@ -227,7 +228,7 @@ function Footer() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex min-w-0 items-center gap-2 rounded-lg border border-white/15 px-3 py-2.5 text-xs font-semibold text-white/85 transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F]"
+                  className="inline-flex min-w-0 items-center gap-2 rounded-lg border border-white/15 px-3 py-2.5 text-xs font-semibold text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:shadow-md hover:shadow-[#F58A1F]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
                 >
                   {copied ? (
                     <Check size={15} className="shrink-0" />
@@ -289,10 +290,10 @@ function Footer() {
 
             <Link
               to="/contact"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#F58A1F] transition-all hover:gap-3"
+              className="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#F58A1F] transition-all duration-200 hover:translate-x-1 hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
             >
               Contact Us
-              <ArrowRight size={16} className="shrink-0" />
+              <ArrowRight size={16} className="shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
 
             <div className="mt-7 border-t border-white/10 pt-5">
@@ -303,29 +304,29 @@ function Footer() {
               <div className="space-y-3">
                 <Link
                   to="/shipping"
-                  className="flex min-w-0 items-center gap-2 text-xs text-white/60 transition-colors hover:text-[#F58A1F]"
+                  className="group flex min-w-0 items-center gap-2 text-xs text-white/60 transition-all duration-200 hover:translate-x-1 hover:text-[#F58A1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
                 >
-                  <Truck size={16} className="shrink-0 text-[#E9D6B1]" />
+                  <Truck size={16} className="shrink-0 text-[#E9D6B1] transition-colors duration-200 group-hover:text-[#F58A1F]" />
                   <span className="min-w-0 break-words">
                     Delivery Information
                   </span>
                 </Link>
 
                 <Link
-                  to="/returns"
-                  className="flex min-w-0 items-center gap-2 text-xs text-white/60 transition-colors hover:text-[#F58A1F]"
+                  to="/shipping"
+                  className="group flex min-w-0 items-center gap-2 text-xs text-white/60 transition-all duration-200 hover:translate-x-1 hover:text-[#F58A1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
                 >
-                  <RotateCcw size={16} className="shrink-0 text-[#E9D6B1]" />
+                  <RotateCcw size={16} className="shrink-0 text-[#E9D6B1] transition-colors duration-200 group-hover:text-[#F58A1F]" />
                   <span className="min-w-0 break-words">
                     Returns & Refunds
                   </span>
                 </Link>
 
                 <Link
-                  to="/payment"
-                  className="flex min-w-0 items-center gap-2 text-xs text-white/60 transition-colors hover:text-[#F58A1F]"
+                  to="/checkout"
+                  className="group flex min-w-0 items-center gap-2 text-xs text-white/60 transition-all duration-200 hover:translate-x-1 hover:text-[#F58A1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
                 >
-                  <CreditCard size={16} className="shrink-0 text-[#E9D6B1]" />
+                  <CreditCard size={16} className="shrink-0 text-[#E9D6B1] transition-colors duration-200 group-hover:text-[#F58A1F]" />
                   <span className="min-w-0 break-words">
                     Payment Information
                   </span>
@@ -333,9 +334,9 @@ function Footer() {
 
                 <Link
                   to="/track-order"
-                  className="flex min-w-0 items-center gap-2 text-xs text-white/60 transition-colors hover:text-[#F58A1F]"
+                  className="group flex min-w-0 items-center gap-2 text-xs text-white/60 transition-all duration-200 hover:translate-x-1 hover:text-[#F58A1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F]"
                 >
-                  <Package size={16} className="shrink-0 text-[#E9D6B1]" />
+                  <Package size={16} className="shrink-0 text-[#E9D6B1] transition-colors duration-200 group-hover:text-[#F58A1F]" />
                   <span className="min-w-0 break-words">
                     Order Assistance
                   </span>
@@ -401,8 +402,6 @@ function Footer() {
           <p className="break-words text-center text-xs text-white/55">
             © {currentYear} ShopSphere. All Rights Reserved.
           </p>
-
-        
         </div>
       </div>
     </footer>

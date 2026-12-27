@@ -56,6 +56,12 @@ function Navbar() {
     fullName?.trim() || user?.email?.split("@")[0] || "User";
   const avatarLetter = displayName.charAt(0).toUpperCase();
 
+  const closeMenus = () => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+    setAccountOpen(false);
+  };
+
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -63,16 +69,16 @@ function Navbar() {
 
     if (!query) return;
 
-    navigate(`/shop?search=${encodeURIComponent(query)}`);
-    setSearchOpen(false);
-    setSearchValue("");
-    setMenuOpen(false);
-  };
+    const params = new URLSearchParams();
+    params.set("search", query);
 
-  const closeMenus = () => {
-    setMenuOpen(false);
-    setSearchOpen(false);
-    setAccountOpen(false);
+    navigate({
+      pathname: "/shop",
+      search: `?${params.toString()}`,
+    });
+
+    closeMenus();
+    setSearchValue("");
   };
 
   const handleLogout = () => {
@@ -319,14 +325,7 @@ function Navbar() {
                 className="mx-auto flex w-full min-w-0 max-w-2xl items-center gap-2 rounded-xl bg-white px-3 py-2 sm:gap-3 sm:px-4"
               >
                 <Search size={19} className="shrink-0 text-[#16264C]" />
-                <input
-                  type="search"
-                  value={searchValue}
-                  onChange={(event) => setSearchValue(event.target.value)}
-                  placeholder="Search products, categories..."
-                  autoFocus
-                  className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#16264C] outline-none placeholder:text-gray-400"
-                />
+             <input type="search" value={searchValue} onChange={(event) => setSearchValue(event.target.value)} placeholder="Search products, categories..." autoFocus style={{ color: "#16264C", WebkitTextFillColor: "#16264C", opacity: 1 }} className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#16264C] caret-[#F58A1F] outline-none placeholder:text-gray-400" />
                 <button
                   type="submit"
                   className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[#F58A1F] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#16264C] sm:gap-2 sm:px-4 sm:text-sm"

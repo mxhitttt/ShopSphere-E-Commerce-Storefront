@@ -1,5 +1,11 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 
 import ShopProvider from "./context/ShopContext";
 import { AuthProvider } from "./context/AuthContext";
@@ -17,11 +23,43 @@ import Checkout from "./pages/Checkout";
 import Dashboard from "./pages/Dashboard";
 import ResetPassword from "./pages/ResetPassword";
 
+import CollectionPage from "./pages/CollectionPage";
+import Categories from "./pages/Categories";
+import About from "./pages/About";
+
+import TrackOrder from "./pages/TrackOrder";
+import Contact from "./pages/Contact";
+import Address from "./pages/Address";
+import Shipping from "./pages/Shipping";
+
+function ScrollToTop() {
+  const { pathname, hash, key } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const sectionId = decodeURIComponent(hash.slice(1));
+
+      requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash, key]);
+
+  return null;
+}
+
 function App() {
   return (
     <AuthProvider>
       <ShopProvider>
         <BrowserRouter>
+          <ScrollToTop />
+
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
@@ -34,6 +72,17 @@ function App() {
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/reset-password" element={<ResetPassword />} />
+
+              <Route path="/new-arrivals" element={<CollectionPage />} />
+              <Route path="/best-sellers" element={<CollectionPage />} />
+              <Route path="/deals" element={<CollectionPage />} />
+              <Route path="/categories" element={<Categories />} />
+              <Route path="/about" element={<About />} />
+
+              <Route path="/track-order" element={<TrackOrder />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/address" element={<Address />} />
+              <Route path="/shipping" element={<Shipping />} />
             </Route>
           </Routes>
         </BrowserRouter>

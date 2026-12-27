@@ -1,6 +1,7 @@
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 
 import ProductGrid from "../components/products/ProductGrid";
 import { products } from "../data/products";
@@ -9,11 +10,24 @@ import { useShop } from "../context/ShopContext";
 type SortOption = "featured" | "price-low" | "price-high" | "rating";
 
 function Shop() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [searchQuery, setSearchQuery] = useState(
+    searchParams.get("search") || "",
+  );
+
+  const [selectedCategory, setSelectedCategory] = useState(
+    searchParams.get("category") || "All",
+  );
+
   const [sortOption, setSortOption] = useState<SortOption>("featured");
 
   const { wishlistIds, addToCart, toggleWishlist } = useShop();
+
+  useEffect(() => {
+    setSearchQuery(searchParams.get("search") || "");
+    setSelectedCategory(searchParams.get("category") || "All");
+  }, [searchParams]);
 
   const categories = useMemo(
     () => ["All", ...new Set(products.map((product) => product.category))],
@@ -21,10 +35,36 @@ function Shop() {
   );
 
   const filteredProducts = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const searchTerms = searchQuery
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
 
     const result = products.filter((product) => {
-      const matchesSearch = product.name.toLowerCase().includes(query);
+      const searchableText = [
+        product.name,
+        product.brand,
+        product.series,
+        product.model,
+        product.category,
+        product.description,
+        product.color,
+        product.material,
+        ...product.features,
+        ...(product.sizes || []),
+        ...(product.specifications || []).flatMap((specification) => [
+          specification.label,
+          specification.value,
+        ]),
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      const matchesSearch = searchTerms.every((term) =>
+        searchableText.includes(term),
+      );
+
       const matchesCategory =
         selectedCategory === "All" ||
         product.category === selectedCategory;
@@ -36,45 +76,59 @@ function Shop() {
       case "price-low":
         result.sort((a, b) => a.price - b.price);
         break;
+
       case "price-high":
         result.sort((a, b) => b.price - a.price);
         break;
+
       case "rating":
         result.sort((a, b) => b.rating - a.rating);
-        break;
-      default:
         break;
     }
 
     return result;
   }, [searchQuery, selectedCategory, sortOption]);
 
+  const updateCategory = (category: string) => {
+    setSelectedCategory(category);
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("category");
+
+    if (category !== "All") {
+      nextParams.set("category", category);
+    }
+
+    setSearchParams(nextParams);
+  };
+
   const clearFilters = () => {
     setSearchQuery("");
     setSelectedCategory("All");
     setSortOption("featured");
+    setSearchParams({});
   };
 
   return (
-    <main className="min-h-screen w-full min-w-0 bg-slate-50 px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-      <div className="mx-auto w-full max-w-7xl min-w-0">
-        <div className="mb-8 min-w-0 sm:mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">
+    <main className="min-h-screen w-full min-w-0 bg-white px-3 py-10 sm:px-5 sm:py-12">
+      <div className="mx-auto w-full max-w-[1440px] min-w-0">
+        <div className="mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58A1F]">
             Explore our collection
           </p>
 
-          <h1 className="mt-3 break-words text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold text-[#16264C] sm:text-4xl">
             Shop All Products
           </h1>
 
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#16264C]/65 sm:text-base">
             Discover products selected for your everyday lifestyle.
           </p>
         </div>
 
-        <div className="mb-7 flex min-w-0 flex-col gap-4 sm:mb-8 md:flex-row md:items-center md:justify-between">
-          <label className="flex w-full min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-colors focus-within:border-orange-500 md:max-w-md">
-            <Search size={20} className="shrink-0 text-slate-400" />
+        <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <label className="flex w-full items-center gap-3 rounded-xl border border-[#E9D6B1] bg-white px-4 py-3 transition-colors focus-within:border-[#F58A1F] md:max-w-md">
+            <Search size={20} className="shrink-0 text-[#16264C]/50" />
 
             <input
               type="search"
@@ -82,24 +136,20 @@ function Shop() {
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search products..."
               aria-label="Search products"
-              className="min-w-0 w-full flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400"
+              className="min-w-0 w-full bg-transparent text-sm text-[#16264C] outline-none"
             />
           </label>
 
-          <label className="flex w-full min-w-0 items-center gap-2 text-sm font-medium text-slate-700 md:w-auto md:gap-3">
-            <SlidersHorizontal
-              size={18}
-              className="shrink-0 text-slate-500"
-            />
-
-            <span className="shrink-0">Sort by</span>
+          <label className="flex items-center gap-3 text-sm font-medium text-[#16264C]">
+            <SlidersHorizontal size={18} />
+            <span>Sort by</span>
 
             <select
               value={sortOption}
               onChange={(event) =>
                 setSortOption(event.target.value as SortOption)
               }
-              className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-3 outline-none transition-colors focus:border-orange-500 md:flex-none md:px-4"
+              className="min-w-0 rounded-xl border border-[#E9D6B1] bg-white px-3 py-3 outline-none focus:border-[#F58A1F]"
             >
               <option value="featured">Featured</option>
               <option value="price-low">Price: Low to high</option>
@@ -109,17 +159,17 @@ function Shop() {
           </label>
         </div>
 
-        <div className="mb-7 flex min-w-0 flex-wrap gap-2 sm:mb-8">
+        <div className="mb-7 flex flex-wrap gap-2">
           {categories.map((category) => (
             <button
               key={category}
               type="button"
-              onClick={() => setSelectedCategory(category)}
+              onClick={() => updateCategory(category)}
               aria-pressed={selectedCategory === category}
-              className={`max-w-full rounded-full px-4 py-2.5 text-xs font-semibold transition-colors sm:px-5 sm:text-sm ${
+              className={`rounded-full px-4 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
                 selectedCategory === category
-                  ? "bg-slate-950 text-white"
-                  : "border border-slate-200 bg-white text-slate-600 hover:border-slate-950"
+                  ? "bg-[#16264C] text-white"
+                  : "border border-[#E9D6B1] bg-white text-[#16264C] hover:border-[#F58A1F]"
               }`}
             >
               {category}
@@ -127,28 +177,46 @@ function Shop() {
           ))}
         </div>
 
-        <div className="mb-6 flex min-w-0 flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-slate-500">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-[#16264C]/60">
             Showing {filteredProducts.length} products
           </p>
 
           <button
             type="button"
             onClick={clearFilters}
-            className="shrink-0 text-sm font-semibold text-orange-600 transition-colors hover:text-orange-700"
+            className="text-sm font-semibold text-[#F58A1F] hover:text-[#16264C]"
           >
             Clear filters
           </button>
         </div>
 
-        <div className="w-full min-w-0">
+        {filteredProducts.length > 0 ? (
           <ProductGrid
             products={filteredProducts}
             wishlistIds={wishlistIds}
             onAddToCart={addToCart}
             onToggleWishlist={toggleWishlist}
           />
-        </div>
+        ) : (
+          <div className="rounded-xl border border-[#E9D6B1] px-4 py-16 text-center">
+            <h2 className="text-xl font-bold text-[#16264C]">
+              No Products Found
+            </h2>
+
+            <p className="mt-2 text-sm text-[#16264C]/60">
+              Try another product name, brand or category.
+            </p>
+
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-5 rounded-md bg-[#F58A1F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#16264C]"
+            >
+              Clear Search
+            </button>
+          </div>
+        )}
       </div>
     </main>
   );
