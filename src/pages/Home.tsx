@@ -110,142 +110,128 @@ function Home() {
     <div className="w-full min-w-0 overflow-x-clip bg-white px-[2px] text-[#16264C]">
       <main className="w-full min-w-0">
 
-        {/* Hero */}
-        <section
-          id="home"
-          className="relative w-full min-w-0 overflow-hidden rounded-sm bg-[#16264C] text-[#E9D6B1]"
+
+{/* Hero */}
+<section
+  id="home"
+  className="relative isolate left-1/2 w-screen min-w-0 -translate-x-1/2 overflow-hidden bg-[#16264C] text-[#E9D6B1]"
+>
+  <div className="relative mx-auto grid min-h-[500px] w-full max-w-[1600px] grid-cols-1 items-center gap-8 bg-[#16264C] px-3 py-9 sm:gap-10 sm:px-5 sm:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:px-8 lg:py-12 xl:px-10">
+    <div className="relative z-10 min-w-0">
+      <h1 className="mt-5 text-[clamp(2rem,5vw,4.1rem)] font-extrabold leading-[1.08] tracking-tight">
+        Find your
+        <span className="block text-[#F58A1F]">everyday</span>
+        <span className="block">favourites.</span>
+      </h1>
+
+      <p className="mt-5 max-w-lg text-sm leading-7 text-[#E9D6B1]/80 sm:text-base">
+        From the latest styles to everyday essentials, discover
+        products that bring more to your day. Explore, find your
+        favourites and make every choice count.
+      </p>
+
+      <div className="mt-7 flex flex-wrap gap-2.5">
+        <Link
+          to="/shop"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#F58A1F] px-5 py-3 text-sm font-bold text-[#16264C] transition-colors hover:bg-[#E9D6B1]"
         >
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#E9D6B1]/10" />
-          <div className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-[#F58A1F]/5 blur-3xl" />
+          Shop collection
+          <ArrowRight size={17} />
+        </Link>
 
-          <div className="relative grid w-full min-w-0 grid-cols-1 items-center gap-8 px-3 py-9 sm:gap-10 sm:px-5 sm:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:px-8 lg:py-12 xl:px-10">
-            <div className="relative z-10 min-w-0">
-              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#F58A1F]/40 bg-[#F58A1F]/10 px-3 py-2">
-                <Sparkles size={14} className="shrink-0 text-[#F58A1F]" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#F58A1F] sm:text-xs">
-                  Welcome to ShopSphere
-                </span>
-              </div>
+        <a
+          href="#products"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#E9D6B1]/40 px-5 py-3 text-sm font-semibold text-[#E9D6B1] transition-colors hover:border-[#F58A1F] hover:text-[#F58A1F]"
+        >
+          Explore products
+        </a>
+      </div>
 
-              <h1 className="mt-5 text-[clamp(2rem,5vw,4.1rem)] font-extrabold leading-[1.08] tracking-tight">
-                Find your
-                <span className="block text-[#F58A1F]">everyday</span>
-                <span className="block">favourites.</span>
-              </h1>
+      <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-medium text-[#E9D6B1]/75 sm:text-sm">
+        <span className="inline-flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#F58A1F]" />
+          Fashion & lifestyle
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#F58A1F]" />
+          Tech & essentials
+        </span>
+      </div>
+    </div>
 
-              <p className="mt-5 max-w-lg text-sm leading-7 text-[#E9D6B1]/80 sm:text-base">
-                From the latest styles to everyday essentials, discover
-                products that bring more to your day. Explore, find your
-                favourites and make every choice count.
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-2.5">
-                <Link
-                  to="/shop"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#F58A1F] px-5 py-3 text-sm font-bold text-[#16264C] transition-colors hover:bg-[#E9D6B1]"
-                >
-                  Shop collection
-                  <ArrowRight size={17} />
-                </Link>
-
-                <a
-                  href="#products"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#E9D6B1]/40 px-5 py-3 text-sm font-semibold text-[#E9D6B1] transition-colors hover:border-[#F58A1F] hover:text-[#F58A1F]"
-                >
-                  Explore products
-                </a>
-              </div>
-
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs font-medium text-[#E9D6B1]/75 sm:text-sm">
-                <span className="inline-flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F58A1F]" />
-                  Fashion & lifestyle
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F58A1F]" />
-                  Tech & essentials
-                </span>
-              </div>
-            </div>
-
-            <div className="grid min-w-0 grid-cols-2 gap-3 lg:h-[470px] lg:grid-rows-2">
-              {heroProducts[0] && (
-                <Link
-                  to={`/product/${heroProducts[0].id}#reviews`}
-                  aria-label={`View ${heroProducts[0].name}`}
-                  className="group relative col-span-2 flex min-h-[300px] min-w-0 flex-col overflow-hidden rounded-xl bg-[#E9D6B1] shadow-lg shadow-black/10 transition-shadow hover:shadow-xl sm:min-h-[350px] lg:col-span-1 lg:row-span-2"
-                >
-                  <div className="relative flex min-h-[220px] flex-1 items-center justify-center overflow-hidden p-5 sm:p-7">
-                    <span className="absolute left-3 top-3 z-10 rounded-full bg-[#F58A1F] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[#16264C] sm:left-4 sm:top-4">
-                      Featured pick
-                    </span>
-
-                    <img
-                      src={heroProducts[0].image}
-                      alt={heroProducts[0].name}
-                      fetchPriority="high"
-                      decoding="async"
-                      className="relative z-[1] h-full max-h-[310px] w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-
-                  <div className="shrink-0 bg-[#16264C] p-4 sm:p-5">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#F58A1F]">
-                      {heroProducts[0].category}
-                    </p>
-
-                    <h2 className="mt-2 line-clamp-2 text-base font-bold text-[#E9D6B1] sm:text-lg">
-                      {heroProducts[0].name}
-                    </h2>
-
-                    <span className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#F58A1F] transition-all group-hover:gap-3">
-                      Explore product
-                      <ArrowRight size={14} />
-                    </span>
-                  </div>
-                </Link>
-              )}
-
-              {heroProducts.slice(1, 3).map((product, index) => (
-                <Link
-                  key={product.id}
-                  to={`/product/${product.id}#reviews`}
-                  aria-label={`View ${product.name}`}
-                  className="group flex min-w-0 flex-col overflow-hidden rounded-xl bg-[#E9D6B1] shadow-md shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <div className="relative flex h-[150px] min-w-0 items-center justify-center overflow-hidden p-3 sm:h-[180px] sm:p-4 lg:h-auto lg:min-h-0 lg:flex-1">
-                    <span className="absolute left-2.5 top-2.5 z-10 rounded-full border border-[#16264C]/10 bg-white/80 px-2.5 py-1 text-[8px] font-bold uppercase tracking-wider text-[#16264C]">
-                      {index === 0 ? "Popular pick" : "Discover"}
-                    </span>
-
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-
-                  <div className="shrink-0 bg-[#16264C] p-3 sm:p-4">
-                    <p className="text-[9px] font-bold uppercase tracking-wider text-[#F58A1F]">
-                      {product.category}
-                    </p>
-
-                    <h3 className="mt-1 line-clamp-2 text-xs font-bold leading-5 text-[#E9D6B1] sm:text-sm">
-                      {product.name}
-                    </h3>
-
-                    <span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#F58A1F] sm:text-xs">
-                      View product
-                      <ArrowRight size={13} />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+    <div className="grid min-w-0 grid-cols-2 gap-3 lg:h-[470px] lg:grid-rows-2">
+      {heroProducts[0] && (
+        <Link
+          to={`/product/${heroProducts[0].id}#reviews`}
+          aria-label={`View ${heroProducts[0].name}`}
+          className="group relative col-span-2 flex min-h-[300px] min-w-0 flex-col overflow-hidden rounded-xl bg-[#E9D6B1] shadow-lg shadow-black/10 transition-shadow hover:shadow-xl sm:min-h-[350px] lg:col-span-1 lg:row-span-2"
+        >
+          <div className="relative flex min-h-[220px] flex-1 items-center justify-center overflow-hidden p-5 sm:p-7">
+            <span className="absolute left-3 top-3 z-10 rounded-full bg-[#F58A1F] px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[#16264C] sm:left-4 sm:top-4">
+              Featured pick
+            </span>
+            <img
+              src={heroProducts[0].image}
+              alt={heroProducts[0].name}
+              fetchPriority="high"
+              decoding="async"
+              className="relative z-[1] h-full max-h-[310px] w-full object-contain transition-transform duration-500 group-hover:scale-105"
+            />
           </div>
-        </section>
+
+          <div className="shrink-0 bg-[#16264C] p-4 sm:p-5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#F58A1F]">
+              {heroProducts[0].category}
+            </p>
+            <h2 className="mt-2 line-clamp-2 text-base font-bold text-[#E9D6B1] sm:text-lg">
+              {heroProducts[0].name}
+            </h2>
+            <span className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#F58A1F] transition-all group-hover:gap-3">
+              Explore product
+              <ArrowRight size={14} />
+            </span>
+          </div>
+        </Link>
+      )}
+
+      {heroProducts.slice(1, 3).map((product, index) => (
+        <Link
+          key={product.id}
+          to={`/product/${product.id}#reviews`}
+          aria-label={`View ${product.name}`}
+          className="group flex min-w-0 flex-col overflow-hidden rounded-xl bg-[#E9D6B1] shadow-md shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div className="relative flex h-[150px] min-w-0 items-center justify-center overflow-hidden p-3 sm:h-[180px] sm:p-4 lg:h-auto lg:min-h-0 lg:flex-1">
+            <span className="absolute left-2.5 top-2.5 z-10 rounded-full border border-[#16264C]/10 bg-white/80 px-2.5 py-1 text-[8px] font-bold uppercase tracking-wider text-[#16264C]">
+              {index === 0 ? "Popular pick" : "Discover"}
+            </span>
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+
+          <div className="shrink-0 bg-[#16264C] p-3 sm:p-4">
+            <p className="text-[9px] font-bold uppercase tracking-wider text-[#F58A1F]">
+              {product.category}
+            </p>
+            <h3 className="mt-1 line-clamp-2 text-xs font-bold leading-5 text-[#E9D6B1] sm:text-sm">
+              {product.name}
+            </h3>
+            <span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#F58A1F] sm:text-xs">
+              View product
+              <ArrowRight size={13} />
+            </span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  </div>
+</section>
+
 
         {/* Shopping highlights */}
         <section className="w-full border-b border-[#E9D6B1] bg-white">
