@@ -1,162 +1,282 @@
 
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
 import {
-  Heart,
-  Menu,
-  ShoppingBag,
+  Search,
   UserRound,
+  Heart,
+  ShoppingBag,
+  Menu,
   X,
+  ArrowRight,
+  Truck,
+  House,
+  Store,
+  Sparkles,
+  Grid2X2,
+  BadgePercent,
+  Star,
+  Info
 } from "lucide-react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useShop } from "../../context/ShopContext";
 
 const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "Shop", path: "/shop" },
+  { label: "Home", to: "/", Icon: House },
+  { label: "Shop", to: "/shop", Icon: Store },
+  { label: "New Arrivals", to: "/new-arrivals", Icon: Sparkles },
+  { label: "Categories", to: "/categories", Icon: Grid2X2 },
+  { label: "Best Sellers", to: "/best-sellers", Icon: Star },
+  { label: "Deals", to: "/deals", Icon: BadgePercent },
+  { label: "About", to: "/about", Icon: Info },
 ];
 
 function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+
+  const navigate = useNavigate();
   const { cartCount, wishlistIds } = useShop();
 
-  const closeMenu = () => setIsMenuOpen(false);
+  const handleSearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
-  const getNavClass = ({ isActive }: { isActive: boolean }) =>
-    `text-sm font-medium transition-colors ${
-      isActive
-        ? "text-indigo-600"
-        : "text-gray-600 hover:text-indigo-600"
-    }`;
+    const query = searchValue.trim();
+
+    if (query) {
+      navigate(`/shop?search=${encodeURIComponent(query)}`);
+      setSearchOpen(false);
+      setSearchValue("");
+      setMenuOpen(false);
+    }
+  };
+
+  const closeMenus = () => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link
-          to="/"
-          onClick={closeMenu}
-          className="text-2xl font-bold tracking-tight text-gray-900"
-        >
-          Shop<span className="text-indigo-600">Sphere</span>
-        </Link>
-
-        <nav className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={getNavClass}
-            >
-              {link.name}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-5 md:flex">
-          <Link
-            to="/login"
-            className="flex items-center gap-2 text-sm font-medium text-gray-600 transition-colors hover:text-indigo-600"
-          >
-            <UserRound size={19} />
-            Login
-          </Link>
-
-          <Link
-            to="/wishlist"
-            aria-label={`Wishlist, ${wishlistIds.length} items`}
-            className="relative text-gray-600 transition-colors hover:text-indigo-600"
-          >
-            <Heart size={21} />
-            {wishlistIds.length > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-semibold text-white">
-                {wishlistIds.length}
-              </span>
-            )}
-          </Link>
-
-          <Link
-            to="/cart"
-            aria-label={`Cart, ${cartCount} items`}
-            className="relative text-gray-600 transition-colors hover:text-indigo-600"
-          >
-            <ShoppingBag size={21} />
-            {cartCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-semibold text-white">
-                {cartCount}
-              </span>
-            )}
-          </Link>
-
-          <Link
-            to="/register"
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
-          >
-            Sign Up
-          </Link>
+    <>
+      {/* Announcement Bar */}
+      <div className="bg-[#E9D6B1] px-5 py-2 text-[#16264C]">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-center gap-2 text-center text-xs font-semibold tracking-wide sm:text-sm">
+          <Truck size={16} strokeWidth={2.2} />
+          <span>Free Shipping on Orders Above ₹999</span>
+          <span className="hidden sm:inline">|</span>
+          <span className="hidden sm:inline">Thoughtful Finds, Better Living.</span>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isMenuOpen}
-          className="rounded-lg p-2 text-gray-700 hover:bg-gray-100 md:hidden"
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
       </div>
 
-      {isMenuOpen && (
-        <div className="border-t border-gray-200 bg-white px-4 py-5 md:hidden">
-          <nav className="flex flex-col gap-5">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                onClick={closeMenu}
-                className={getNavClass}
+      {/* Main Navbar */}
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#16264C] text-white shadow-lg">
+        <div className="mx-auto max-w-[1440px] px-5">
+          <div className="flex h-[76px] items-center justify-between gap-4">
+
+            {/* Brand */}
+            <Link
+              to="/"
+              onClick={closeMenus}
+              className="group flex shrink-0 items-center gap-3"
+            >
+              <img
+                src="/shopsphere-logo.png"
+                alt="ShopSphere logo"
+                className="h-11 w-11 rounded-full object-cover transition-transform duration-300 group-hover:rotate-6"
+              />
+
+              <div className="leading-tight">
+                <span className="block font-serif text-[23px] font-bold tracking-wide text-[#E9D6B1]">
+                  ShopSphere
+                </span>
+                <span className="text-[9px] font-medium uppercase tracking-[2.5px] text-white/65">
+                  Thoughtful Living
+                </span>
+              </div>
+            </Link>
+
+            {/* Desktop Navigation */}
+            <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7">
+              {navLinks.map(({ label, to, Icon }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className={({ isActive }) =>
+                    `group relative flex items-center gap-1.5 py-2 text-[13px] font-medium transition-colors duration-200 ${
+                      isActive
+                        ? "text-[#F58A1F]"
+                        : "text-white/85 hover:text-[#E9D6B1]"
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <Icon
+                        size={15}
+                        strokeWidth={isActive ? 2.5 : 1.8}
+                        className="transition-transform duration-200 group-hover:-translate-y-0.5"
+                      />
+                      <span>{label}</span>
+                      <span
+                        className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-[#F58A1F] transition-all duration-300 ${
+                          isActive ? "w-full" : "w-0 group-hover:w-full"
+                        }`}
+                      />
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+
+            {/* Right Actions */}
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+
+              {/* Search */}
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen(!searchOpen);
+                  setMenuOpen(false);
+                }}
+                aria-label="Search products"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-[#F58A1F]"
               >
-                {link.name}
-              </NavLink>
-            ))}
+                <Search size={20} strokeWidth={1.9} />
+              </button>
 
-            <Link
-              to="/login"
-              onClick={closeMenu}
-              className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-indigo-600"
-            >
-              <UserRound size={19} />
-              Login
-            </Link>
+              {/* Wishlist */}
+              <Link
+                to="/wishlist"
+                aria-label="Wishlist"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-[#F58A1F]"
+              >
+                <Heart size={20} strokeWidth={1.9} />
+                {wishlistIds.length > 0 && (
+                  <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F58A1F] px-1 text-[10px] font-bold text-white">
+                    {wishlistIds.length}
+                  </span>
+                )}
+              </Link>
 
-            <Link
-              to="/register"
-              onClick={closeMenu}
-              className="text-sm font-medium text-gray-600 hover:text-indigo-600"
-            >
-              Create Account
-            </Link>
+              {/* Cart */}
+              <Link
+                to="/cart"
+                aria-label="Shopping cart"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition hover:bg-white/10 hover:text-[#F58A1F]"
+              >
+                <ShoppingBag size={20} strokeWidth={1.9} />
+                {cartCount > 0 && (
+                  <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F58A1F] px-1 text-[10px] font-bold text-white">
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
 
-            <Link
-              to="/wishlist"
-              onClick={closeMenu}
-              className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-indigo-600"
-            >
-              <Heart size={19} />
-              Wishlist ({wishlistIds.length})
-            </Link>
+              {/* Basic Account */}
+              <Link
+                to="/login"
+                className="hidden items-center gap-2 rounded-full border border-[#E9D6B1]/50 px-4 py-2 text-sm font-semibold text-[#E9D6B1] transition hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:text-white sm:flex"
+              >
+                <UserRound size={17} />
+                <span>Account</span>
+              </Link>
 
-            <Link
-              to="/cart"
-              onClick={closeMenu}
-              className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-indigo-600"
-            >
-              <ShoppingBag size={19} />
-              Cart ({cartCount})
-            </Link>
-          </nav>
+              {/* Mobile Menu */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(!menuOpen);
+                  setSearchOpen(false);
+                }}
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                className="flex h-10 w-10 items-center justify-center rounded-full text-white transition hover:bg-white/10 xl:hidden"
+              >
+                {menuOpen ? <X size={23} /> : <Menu size={23} />}
+              </button>
+            </div>
+          </div>
+
+          {/* Search Panel */}
+          {searchOpen && (
+            <div className="border-t border-white/10 py-4">
+              <form
+                onSubmit={handleSearch}
+                className="mx-auto flex max-w-2xl items-center gap-3 rounded-xl bg-white px-4 py-2"
+              >
+                <Search size={19} className="shrink-0 text-[#16264C]" />
+                <input
+                  type="search"
+                  value={searchValue}
+                  onChange={(event) => setSearchValue(event.target.value)}
+                  placeholder="Search products, categories..."
+                  autoFocus
+                  className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#16264C] outline-none placeholder:text-gray-400"
+                />
+                <button
+                  type="submit"
+                  className="flex items-center gap-2 rounded-lg bg-[#F58A1F] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#16264C]"
+                >
+                  Search
+                  <ArrowRight size={15} />
+                </button>
+              </form>
+            </div>
+          )}
+
+          {/* Mobile Navigation */}
+          {menuOpen && (
+            <div className="border-t border-white/10 py-4 xl:hidden">
+              <nav className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {navLinks.map(({ label, to, Icon }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    onClick={closeMenus}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
+                        isActive
+                          ? "bg-[#F58A1F] text-white"
+                          : "text-white/85 hover:bg-white/10 hover:text-[#E9D6B1]"
+                      }`
+                    }
+                  >
+                    <Icon size={18} />
+                    {label}
+                  </NavLink>
+                ))}
+
+                <NavLink
+                  to="/login"
+                  onClick={closeMenus}
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/85 transition hover:bg-white/10 hover:text-[#E9D6B1]"
+                >
+                  <UserRound size={18} />
+                  Account
+                </NavLink>
+
+                <NavLink
+                  to="/cart"
+                  onClick={closeMenus}
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/85 transition hover:bg-white/10 hover:text-[#E9D6B1]"
+                >
+                  <ShoppingBag size={18} />
+                  My Cart
+                </NavLink>
+
+                <NavLink
+                  to="/wishlist"
+                  onClick={closeMenus}
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/85 transition hover:bg-white/10 hover:text-[#E9D6B1]"
+                >
+                  <Heart size={18} />
+                  My Wishlist
+                </NavLink>
+              </nav>
+            </div>
+          )}
         </div>
-      )}
-    </header>
+      </header>
+    </>
   );
 }
 

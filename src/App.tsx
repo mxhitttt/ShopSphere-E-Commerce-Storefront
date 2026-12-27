@@ -1,22 +1,22 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ShopProvider from "./context/ShopContext";
 
 import Layout from "./components/layout/Layout";
-import ShopProvider from "./context/ShopContext";
 
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
+import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
-import ProductDetails from "./pages/ProductDetails";
-import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Checkout from "./pages/Checkout";
 
 function App() {
   return (
-    <BrowserRouter>
-      <ShopProvider>
+    <ShopProvider>
+      <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
@@ -24,13 +24,13 @@ function App() {
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/wishlist" element={<Wishlist />} />
-            <Route path="/checkout" element={<Checkout />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/checkout" element={<Checkout />} />
           </Route>
         </Routes>
-      </ShopProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </ShopProvider>
   );
 }
 
