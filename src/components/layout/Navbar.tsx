@@ -15,8 +15,7 @@ import {
   Grid2X2,
   BadgePercent,
   Star,
-  Info,
-  ChevronDown,
+  Info
 } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useShop } from "../../context/ShopContext";
