@@ -39,18 +39,15 @@
 
 html {
   width: 100%;
-  min-width: 320px;
   min-height: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
-  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
   width: 100%;
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   color: var(--color-text);
@@ -188,6 +185,13 @@ a:focus:not(:focus-visible) {
     scroll-padding-top: 76px;
   }
 
+  html,
+  body,
+  #root {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
   button,
   a {
     touch-action: manipulation;
@@ -218,5 +222,32 @@ a:focus:not(:focus-visible) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+.product-marquee-track {
+  animation: product-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.product-marquee-track:hover,
+.product-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes product-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-marquee-track {
+    animation: none;
   }
 }

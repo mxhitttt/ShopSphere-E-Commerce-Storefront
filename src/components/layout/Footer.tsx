@@ -87,7 +87,7 @@ function Footer() {
   return (
     <footer className="w-full min-w-0 bg-[#16264C] text-white">
       <section className="w-full min-w-0 border-b border-white/10">
-        <div className="mx-auto grid w-full max-w-[1440px] min-w-0 grid-cols-1 gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16 lg:px-8">
+        <div className="mx-auto grid w-full max-w-[1440px] min-w-0 grid-cols-1 gap-8 px-[10px] py-10 sm:gap-10 sm:px-[10px] sm:py-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16 lg:px-[10px]">
           <div className="min-w-0">
             <Link
               to="/"
@@ -242,7 +242,7 @@ function Footer() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1440px] min-w-0 px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <section className="mx-auto w-full max-w-[1440px] min-w-0 px-[10px] py-10 sm:px-[10px] sm:py-12 lg:px-[10px]">
         <div className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-5 lg:gap-8">
           <div className="min-w-0">
             <h3 className="mb-5 flex min-w-0 items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E9D6B1] sm:text-sm">
@@ -347,7 +347,7 @@ function Footer() {
       </section>
 
       <section className="w-full border-y border-white/10 bg-[#101E3D]">
-        <div className="mx-auto grid w-full max-w-[1440px] min-w-0 grid-cols-1 gap-5 px-4 py-6 sm:grid-cols-3 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="mx-auto grid w-full max-w-[1440px] min-w-0 grid-cols-1 gap-5 px-[10px] py-6 sm:grid-cols-3 sm:gap-4 sm:px-[10px] lg:px-[10px]">
           <div className="flex min-w-0 items-center justify-center gap-3 sm:justify-start">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E9D6B1]/10">
               <Truck size={19} className="text-[#F58A1F]" />
@@ -392,7 +392,7 @@ function Footer() {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-[1440px] min-w-0 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1440px] min-w-0 px-[10px] sm:px-[10px] lg:px-[10px]">
         <div className="grid min-w-0 grid-cols-1 items-center gap-4 py-6 text-center sm:grid-cols-3 sm:text-left">
           <p className="break-words text-xs font-medium tracking-wide text-white/65">
             Turn Ideas Into Digital Experiences.

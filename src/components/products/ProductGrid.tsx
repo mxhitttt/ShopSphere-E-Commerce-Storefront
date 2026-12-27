@@ -19,18 +19,20 @@ function ProductGrid({
 }: ProductGridProps) {
   if (loading) {
     return (
-      <div className="grid w-full min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-        {Array.from({ length: 8 }).map((_, index) => (
+      <div className="grid w-full grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
+        {Array.from({ length: 10 }).map((_, index) => (
           <div
             key={index}
-            className="min-w-0 animate-pulse overflow-hidden rounded-xl border border-gray-200 bg-white"
+            className="min-w-0 overflow-hidden rounded-xl border border-[#E9D6B1] bg-white"
           >
-            <div className="aspect-square bg-gray-200" />
+            <div className="aspect-square animate-pulse bg-[#E9D6B1]/50" />
 
             <div className="space-y-3 p-3 sm:p-4">
-              <div className="h-4 w-3/4 rounded bg-gray-200" />
-              <div className="h-4 w-1/2 rounded bg-gray-200" />
-              <div className="h-9 w-full rounded bg-gray-200" />
+              <div className="h-3 w-1/3 animate-pulse rounded bg-[#E9D6B1]" />
+              <div className="h-4 w-full animate-pulse rounded bg-[#E9D6B1]" />
+              <div className="h-4 w-2/3 animate-pulse rounded bg-[#E9D6B1]" />
+              <div className="h-5 w-1/2 animate-pulse rounded bg-[#E9D6B1]" />
+              <div className="h-9 w-full animate-pulse rounded-lg bg-[#F58A1F]/40" />
             </div>
           </div>
         ))}
@@ -40,27 +42,27 @@ function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <div className="flex min-h-[240px] w-full min-w-0 flex-col items-center justify-center px-4 py-12 text-center">
+      <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border border-[#E9D6B1] bg-white px-4 py-12 text-center">
         <h3 className="text-lg font-semibold text-[#16264C] sm:text-xl">
           No products found
         </h3>
-
-        <p className="mt-2 max-w-sm text-sm leading-6 text-gray-500">
-          Try exploring other products.
+        <p className="mt-2 max-w-sm text-sm leading-6 text-[#16264C]/65">
+          Try exploring other products or changing your search.
         </p>
       </div>
     );
   }
 
   return (
-    <div className="grid w-full min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-      {products.map((product) => (
-        <div key={product.id} className="min-w-0">
+    <div className="grid w-full grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
+      {products.map((product, index) => (
+        <div key={product.id} className="min-w-0 self-start">
           <ProductCard
             product={product}
             isWishlisted={wishlistIds.includes(product.id)}
             onAddToCart={onAddToCart}
             onToggleWishlist={onToggleWishlist}
+            priority={index < 4}
           />
         </div>
       ))}
