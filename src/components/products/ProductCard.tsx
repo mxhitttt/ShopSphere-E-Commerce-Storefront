@@ -8,6 +8,7 @@ interface ProductCardProps {
   isWishlisted: boolean;
   onAddToCart: (product: Product) => void;
   onToggleWishlist: (id: number) => void;
+  priority?: boolean;
 }
 
 function ProductCard({
@@ -15,19 +16,23 @@ function ProductCard({
   isWishlisted,
   onAddToCart,
   onToggleWishlist,
+  priority = false,
 }: ProductCardProps) {
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:shadow-xl sm:hover:-translate-y-1">
-      <div className="relative min-w-0 overflow-hidden bg-[#F7F5F0]">
+    <article className="group flex h-auto min-w-0 flex-col overflow-hidden rounded-xl border border-[#E9D6B1] bg-white transition-shadow duration-200 hover:shadow-lg hover:shadow-[#16264C]/10">
+      <div className="relative bg-[#E9D6B1]/40">
         <Link
           to={`/product/${product.id}`}
-          className="block overflow-hidden"
+          className="flex aspect-square w-full items-center justify-center overflow-hidden p-3 sm:p-4"
+          aria-label={`View ${product.name}`}
         >
           <img
             src={product.image}
             alt={product.name}
-            loading="lazy"
-            className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            decoding="async"
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </Link>
 
@@ -38,53 +43,53 @@ function ProductCard({
             isWishlisted ? "Remove from wishlist" : "Add to wishlist"
           }
           aria-pressed={isWishlisted}
-          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-md transition-colors hover:bg-[#16264C] hover:text-white sm:right-3 sm:top-3 sm:h-10 sm:w-10"
+          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#E9D6B1] bg-white text-[#16264C] shadow-sm transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F]"
         >
           <Heart
-            size={18}
-            className={
-              isWishlisted ? "fill-red-500 text-red-500" : ""
-            }
+            size={17}
+            className={isWishlisted ? "fill-[#F58A1F] text-[#F58A1F]" : ""}
           />
         </button>
 
-        <span className="absolute bottom-2 left-2 max-w-[calc(100%-16px)] truncate rounded-full bg-white px-2.5 py-1 text-[10px] font-medium text-[#16264C] sm:bottom-3 sm:left-3 sm:px-3 sm:text-xs">
+        <span className="absolute bottom-2 left-2 max-w-[calc(100%-16px)] truncate rounded-md bg-[#16264C] px-2.5 py-1 text-[10px] font-semibold text-white sm:text-xs">
           {product.category}
         </span>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
+      <div className="flex min-w-0 flex-col gap-2 p-3 sm:p-4">
         <Link to={`/product/${product.id}`} className="min-w-0">
           <h3
             title={product.name}
-            className="truncate text-sm font-semibold text-[#16264C] transition-colors hover:text-[#F58A1F] sm:text-base"
+            className="line-clamp-2 min-h-[2.5rem] text-sm font-medium leading-5 text-[#16264C] transition-colors group-hover:text-[#F58A1F] sm:text-base"
           >
             {product.name}
           </h3>
         </Link>
 
-        <div className="mt-2 flex items-center gap-1 text-xs text-gray-500 sm:text-sm">
-          <Star
-            size={14}
-            className="shrink-0 fill-[#F58A1F] text-[#F58A1F]"
-          />
-          <span>{product.rating}</span>
-        </div>
+        {product.rating > 0 && (
+          <div className="flex items-center gap-1 text-xs text-[#16264C]/75 sm:text-sm">
+            <Star
+              size={14}
+              className="shrink-0 fill-[#F58A1F] text-[#F58A1F]"
+            />
+            <span>{product.rating}</span>
+          </div>
+        )}
 
-        <div className="mt-auto flex min-w-0 flex-col items-stretch gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-          <span className="min-w-0 break-words text-base font-bold text-[#16264C] sm:text-lg">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="text-lg font-bold text-[#16264C] sm:text-xl">
             ₹{product.price.toLocaleString("en-IN")}
           </span>
-
-          <button
-            type="button"
-            onClick={() => onAddToCart(product)}
-            className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-lg bg-[#16264C] px-2.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#F58A1F] sm:px-3 sm:text-sm"
-          >
-            <ShoppingBag size={15} className="shrink-0" />
-            <span>Add</span>
-          </button>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onAddToCart(product)}
+          className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F58A1F] px-3 py-2.5 text-xs font-semibold text-[#16264C] transition-colors hover:bg-[#16264C] hover:text-white sm:text-sm"
+        >
+          <ShoppingBag size={16} />
+          Add to Cart
+        </button>
       </div>
     </article>
   );
