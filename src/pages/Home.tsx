@@ -8,7 +8,6 @@ import {
   ShoppingBag,
   Truck,
   ChevronDown,
-  Sparkles,
   ShieldCheck,
   Headphones,
   ArrowUpRight,
