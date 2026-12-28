@@ -227,7 +227,7 @@ function Address() {
 
   const renderError = (field: string) =>
     errors[field] ? (
-      <p className="mt-1.5 text-xs text-[#F58A1F]">{errors[field]}</p>
+      <p className="mt-1.5 text-xs text-[#16264C]">{errors[field]}</p>
     ) : null;
 
   return (
@@ -236,7 +236,7 @@ function Address() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#16264C] transition-colors hover:text-[#F58A1F]"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#16264C] transition-colors hover:text-[#16264C]"
         >
           <ArrowLeft size={17} />
           Go Back
@@ -244,7 +244,7 @@ function Address() {
 
         <section className="mb-10 flex flex-col justify-between gap-6 border-b border-[#E9D6B1] pb-8 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#F58A1F]">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#16264C]">
               Your Account
             </p>
 
@@ -275,7 +275,7 @@ function Address() {
                 <h2 className="text-xl font-bold sm:text-2xl">
                   {editingId ? "Edit Address" : "Add a New Address"}
                 </h2>
-                <p className="mt-1 text-sm text-[#16264C]/60">
+                <p className="mt-1 text-sm text-[#16264C]">
                   Enter your complete delivery details.
                 </p>
               </div>
@@ -284,7 +284,7 @@ function Address() {
                 type="button"
                 onClick={resetForm}
                 aria-label="Close address form"
-                className="rounded-lg border border-[#E9D6B1] p-2 transition-colors hover:border-[#F58A1F] hover:text-[#F58A1F]"
+                className="rounded-lg border border-[#E9D6B1] p-2 transition-colors hover:border-[#F58A1F] hover:text-[#16264C]"
               >
                 <X size={20} />
               </button>
@@ -440,7 +440,7 @@ function Address() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="rounded-lg border border-[#E9D6B1] px-6 py-3 text-sm font-semibold text-[#16264C] transition-colors hover:border-[#F58A1F] hover:text-[#F58A1F]"
+                  className="rounded-lg border border-[#E9D6B1] px-6 py-3 text-sm font-semibold text-[#16264C] transition-colors hover:border-[#F58A1F] hover:text-[#16264C]"
                 >
                   Cancel
                 </button>
@@ -476,7 +476,7 @@ function Address() {
                 No addresses saved yet
               </h3>
 
-              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#16264C]/60">
+              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#16264C]">
                 Add your first delivery address to make your checkout
                 experience easier.
               </p>
@@ -536,7 +536,7 @@ function Address() {
                     <button
                       type="button"
                       onClick={() => handleEdit(address)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16264C] transition-colors hover:text-[#F58A1F]"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16264C] transition-colors hover:text-[#16264C]"
                     >
                       <Pencil size={15} />
                       Edit
@@ -545,7 +545,7 @@ function Address() {
                     <button
                       type="button"
                       onClick={() => handleDelete(address.id)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16264C] transition-colors hover:text-[#F58A1F]"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16264C] transition-colors hover:text-[#16264C]"
                     >
                       <Trash2 size={15} />
                       Delete
@@ -555,7 +555,7 @@ function Address() {
                       <button
                         type="button"
                         onClick={() => handleSetDefault(address.id)}
-                        className="ml-auto text-sm font-semibold text-[#F58A1F] transition-colors hover:text-[#16264C]"
+                        className="ml-auto text-sm font-semibold text-[#16264C] transition-colors hover:text-[#16264C]"
                       >
                         Set as Default
                       </button>
@@ -568,7 +568,7 @@ function Address() {
         </section>
 
         <div className="mt-12 flex flex-col gap-3 rounded-xl border border-[#E9D6B1] bg-[#E9D6B1]/20 p-5 sm:flex-row sm:items-center">
-          <MapPin size={22} className="shrink-0 text-[#F58A1F]" />
+          <MapPin size={22} className="shrink-0 text-[#16264C]" />
           <p className="text-sm leading-6 text-[#16264C]/70">
             Your saved addresses are currently stored in this browser.
             They are not synced with your account or other devices.

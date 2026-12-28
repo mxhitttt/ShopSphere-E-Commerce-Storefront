@@ -100,9 +100,9 @@ function ReviewForm({
         <div className="flex flex-col items-center gap-3">
           <LoaderCircle
             size={30}
-            className="animate-spin text-[#F58A1F]"
+            className="animate-spin text-[#16264C]"
           />
-          <p className="text-sm font-medium text-[#E9D6B1]">
+          <p className="text-sm font-medium text-[#16264C]">
             Preparing your review...
           </p>
         </div>
@@ -117,21 +117,21 @@ function ReviewForm({
           <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border-[28px] border-[#F58A1F]/10" />
 
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#F58A1F]/40 bg-[#F58A1F]/10 text-[#F58A1F]">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#F58A1F]/40 bg-[#F58A1F]/10 text-[#16264C]">
               <MessageSquare size={25} />
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#E9D6B1]/25 bg-[#E9D6B1]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#E9D6B1]">
-                <Sparkles size={12} className="text-[#F58A1F]" />
+              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#E9D6B1]/25 bg-[#E9D6B1]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#16264C]">
+                <Sparkles size={12} className="text-[#16264C]" />
                 Your opinion matters
               </div>
 
-              <h3 className="text-lg font-bold text-[#E9D6B1] sm:text-xl">
+              <h3 className="text-lg font-bold text-[#16264C] sm:text-xl">
                 Share Your Experience
               </h3>
 
-              <p className="mt-1 max-w-xl text-sm leading-6 text-[#E9D6B1]/75">
+              <p className="mt-1 max-w-xl text-sm leading-6 text-[#16264C]/75">
                 Sign in to rate this product and share your honest feedback
                 with the ShopSphere community.
               </p>
@@ -194,21 +194,21 @@ function ReviewForm({
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base font-bold text-[#E9D6B1] sm:text-lg">
+                <h3 className="text-base font-bold text-[#16264C] sm:text-lg">
                   {existingReview ? "Update Your Review" : "Write a Review"}
                 </h3>
 
-                <span className="rounded-full border border-[#F58A1F]/40 bg-[#F58A1F]/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#F58A1F]">
+                <span className="rounded-full border border-[#F58A1F]/40 bg-[#F58A1F]/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#16264C]">
                   {existingReview ? "Editing" : "Customer feedback"}
                 </span>
               </div>
 
-              <p className="mt-1 truncate text-xs text-[#E9D6B1]/65">
+              <p className="mt-1 truncate text-xs text-[#16264C]/65">
                 Sharing as {displayName}
               </p>
             </div>
 
-            <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E9D6B1]/20 bg-[#E9D6B1]/10 text-[#F58A1F] sm:flex">
+            <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E9D6B1]/20 bg-[#E9D6B1]/10 text-[#16264C] sm:flex">
               <MessageSquare size={19} />
             </div>
           </div>
@@ -216,16 +216,16 @@ function ReviewForm({
           <div className="mt-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h4 className="text-sm font-bold text-[#E9D6B1]">
+                <h4 className="text-sm font-bold text-[#16264C]">
                   How would you rate this product?
                 </h4>
-                <p className="mt-1 text-xs text-[#E9D6B1]/55">
+                <p className="mt-1 text-xs text-[#16264C]/55">
                   Select your overall experience.
                 </p>
               </div>
 
               {rating > 0 && (
-                <span className="rounded-lg border border-[#F58A1F]/35 bg-[#F58A1F]/10 px-3 py-1.5 text-xs font-bold text-[#F58A1F]">
+                <span className="rounded-lg border border-[#F58A1F]/35 bg-[#F58A1F]/10 px-3 py-1.5 text-xs font-bold text-[#16264C]">
                   {rating}.0 / 5
                 </span>
               )}
@@ -259,15 +259,15 @@ function ReviewForm({
                       fill={active ? "currentColor" : "none"}
                       className={
                         active
-                          ? "text-[#F58A1F]"
-                          : "text-[#E9D6B1]/35"
+                          ? "text-[#16264C]"
+                          : "text-[#16264C]/35"
                       }
                     />
                   </button>
                 );
               })}
 
-              <span className="ml-2 text-xs font-medium text-[#E9D6B1]/65">
+              <span className="ml-2 text-xs font-medium text-[#16264C]/65">
                 {rating === 5
                   ? "Excellent!"
                   : rating === 4
@@ -287,7 +287,7 @@ function ReviewForm({
             <div className="mb-2 flex items-center justify-between gap-2">
               <label
                 htmlFor="review-text"
-                className="text-sm font-bold text-[#E9D6B1]"
+                className="text-sm font-bold text-[#16264C]"
               >
                 Tell us about your experience
               </label>
@@ -295,8 +295,8 @@ function ReviewForm({
               <span
                 className={`text-xs tabular-nums ${
                   reviewText.length >= 1000
-                    ? "font-bold text-[#F58A1F]"
-                    : "text-[#E9D6B1]/50"
+                    ? "font-bold text-[#16264C]"
+                    : "text-[#16264C]/50"
                 }`}
               >
                 {reviewText.length}/1000
@@ -315,14 +315,14 @@ function ReviewForm({
               rows={4}
               maxLength={1000}
               required
-              className="w-full min-w-0 resize-y rounded-xl border border-[#E9D6B1]/35 bg-[#E9D6B1]/[0.07] px-4 py-3.5 text-sm leading-6 text-[#E9D6B1] outline-none transition-all placeholder:text-[#E9D6B1]/40 hover:border-[#E9D6B1]/55 focus:border-[#F58A1F] focus:bg-[#E9D6B1]/[0.10] focus:ring-2 focus:ring-[#F58A1F]/15"
+              className="w-full min-w-0 resize-y rounded-xl border border-[#E9D6B1]/35 bg-[#E9D6B1]/[0.07] px-4 py-3.5 text-sm leading-6 text-[#16264C] outline-none transition-all placeholder:text-[#16264C]/40 hover:border-[#E9D6B1]/55 focus:border-[#F58A1F] focus:bg-[#E9D6B1]/[0.10] focus:ring-2 focus:ring-[#F58A1F]/15"
             />
 
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[11px] text-[#E9D6B1]/55">
+              <p className="text-[11px] text-[#16264C]/55">
                 Minimum 10 characters required.
               </p>
-              <p className="text-[11px] text-[#E9D6B1]/55">
+              <p className="text-[11px] text-[#16264C]/55">
                 Keep your feedback helpful and respectful.
               </p>
             </div>
@@ -331,7 +331,7 @@ function ReviewForm({
           {error && (
             <p
               role="alert"
-              className="mt-4 rounded-xl border border-[#F58A1F]/50 bg-[#F58A1F]/10 px-4 py-3 text-xs leading-5 text-[#E9D6B1] sm:text-sm"
+              className="mt-4 rounded-xl border border-[#F58A1F]/50 bg-[#F58A1F]/10 px-4 py-3 text-xs leading-5 text-[#16264C] sm:text-sm"
             >
               {error}
             </p>
@@ -340,15 +340,15 @@ function ReviewForm({
           {success && (
             <p
               role="status"
-              className="mt-4 flex items-center gap-2 rounded-xl border border-[#E9D6B1]/40 bg-[#E9D6B1]/10 px-4 py-3 text-xs leading-5 text-[#E9D6B1] sm:text-sm"
+              className="mt-4 flex items-center gap-2 rounded-xl border border-[#E9D6B1]/40 bg-[#E9D6B1]/10 px-4 py-3 text-xs leading-5 text-[#16264C] sm:text-sm"
             >
-              <ShieldCheck size={17} className="shrink-0 text-[#F58A1F]" />
+              <ShieldCheck size={17} className="shrink-0 text-[#16264C]" />
               {success}
             </p>
           )}
 
           <div className="mt-5 flex flex-col gap-3 border-t border-[#E9D6B1]/25 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs leading-5 text-[#E9D6B1]/65">
+            <p className="text-xs leading-5 text-[#16264C]/65">
               Your honest feedback helps other shoppers make better choices.
             </p>
 

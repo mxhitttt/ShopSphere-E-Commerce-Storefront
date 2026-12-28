@@ -75,7 +75,7 @@ function Dashboard() {
       description: "Products ready for checkout",
       icon: ShoppingBag,
       iconBg: "bg-[#FFF2E2]",
-      iconColor: "text-[#F58A1F]",
+      iconColor: "text-[#16264C]",
       action: "View Cart",
       path: "/cart",
     },
@@ -116,7 +116,7 @@ function Dashboard() {
       <div className="mx-auto w-full max-w-[1600px] min-w-0">
         <header className="mb-8 flex min-w-0 flex-col justify-between gap-5 sm:flex-row sm:items-center lg:mb-10">
           <div className="min-w-0">
-            <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#F58A1F] sm:text-sm sm:tracking-[0.2em]">
+            <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#16264C] sm:text-sm sm:tracking-[0.2em]">
               <LayoutDashboard size={16} className="shrink-0" />
               My Dashboard
             </div>
@@ -148,8 +148,8 @@ function Dashboard() {
 
           <div className="relative z-10 flex min-w-0 flex-col justify-between gap-7 lg:flex-row lg:items-center lg:gap-8">
             <div className="w-full min-w-0 max-w-2xl">
-              <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-xs font-medium text-[#E9D6B1] sm:px-3.5 sm:text-sm">
-                <Sparkles size={15} className="shrink-0 text-[#F58A1F]" />
+              <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-xs font-medium text-[#16264C] sm:px-3.5 sm:text-sm">
+                <Sparkles size={15} className="shrink-0 text-[#16264C]" />
                 Welcome to ShopSphere
               </div>
 
@@ -192,7 +192,7 @@ function Dashboard() {
                 <p className="mt-1 truncate text-base font-semibold sm:text-lg">
                   {fullName}
                 </p>
-                <div className="mt-2 flex items-center gap-1.5 text-xs text-[#E9D6B1] sm:text-sm">
+                <div className="mt-2 flex items-center gap-1.5 text-xs text-[#16264C] sm:text-sm">
                   <ShieldCheck size={14} className="shrink-0" />
                   ShopSphere Member
                 </div>
@@ -229,7 +229,7 @@ function Dashboard() {
 
                     <ArrowUpRight
                       size={19}
-                      className="shrink-0 text-gray-300 transition group-hover:text-[#F58A1F]"
+                      className="shrink-0 text-gray-300 transition group-hover:text-[#16264C]"
                     />
                   </div>
 
@@ -241,7 +241,7 @@ function Dashboard() {
                     {stat.value}
                   </h3>
 
-                  <p className="mt-2 text-xs text-gray-400 sm:text-sm">
+                  <p className="mt-2 text-xs text-gray-600 sm:text-sm">
                     {stat.description}
                   </p>
 
@@ -255,7 +255,7 @@ function Dashboard() {
                         navigate(stat.path);
                       }
                     }}
-                    className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#F58A1F] transition hover:gap-2"
+                    className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#16264C] transition hover:gap-2"
                   >
                     {stat.action}
                     <ArrowRight size={15} />
@@ -288,12 +288,12 @@ function Dashboard() {
 
             <div className="space-y-4 sm:space-y-5">
               <div className="flex min-w-0 items-center gap-3 rounded-xl bg-[#FAF9F6] p-3 sm:gap-4 sm:p-5">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#F58A1F] shadow-sm sm:size-12">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#16264C] shadow-sm sm:size-12">
                   <UserRound size={21} />
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-xs text-gray-400 sm:text-sm">
+                  <p className="text-xs text-gray-600 sm:text-sm">
                     Full Name
                   </p>
                   <p className="mt-1 break-words text-sm font-semibold text-[#16264C] sm:text-base">
@@ -303,12 +303,12 @@ function Dashboard() {
               </div>
 
               <div className="flex min-w-0 items-center gap-3 rounded-xl bg-[#FAF9F6] p-3 sm:gap-4 sm:p-5">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#F58A1F] shadow-sm sm:size-12">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#16264C] shadow-sm sm:size-12">
                   <Mail size={21} />
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-gray-400 sm:text-sm">
+                  <p className="text-xs text-gray-600 sm:text-sm">
                     Email Address
                   </p>
                   <p className="mt-1 break-all text-sm font-semibold text-[#16264C] sm:text-base">
@@ -324,12 +324,12 @@ function Dashboard() {
               </div>
 
               <div className="flex min-w-0 items-center gap-3 rounded-xl bg-[#FAF9F6] p-3 sm:gap-4 sm:p-5">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#F58A1F] shadow-sm sm:size-12">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#16264C] shadow-sm sm:size-12">
                   <CalendarDays size={21} />
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-xs text-gray-400 sm:text-sm">
+                  <p className="text-xs text-gray-600 sm:text-sm">
                     Member Since
                   </p>
                   <p className="mt-1 text-sm font-semibold text-[#16264C] sm:text-base">
@@ -342,7 +342,7 @@ function Dashboard() {
             <div className="mt-6 flex min-w-0 items-start gap-3 rounded-xl border border-[#E9D6B1] bg-[#FDF9F1] p-4 sm:p-5">
               <ShieldCheck
                 size={20}
-                className="mt-0.5 shrink-0 text-[#F58A1F]"
+                className="mt-0.5 shrink-0 text-[#16264C]"
               />
               <p className="text-xs leading-6 text-[#75664F] sm:text-sm">
                 Your account information is connected to your ShopSphere
@@ -366,7 +366,7 @@ function Dashboard() {
                 onClick={() => navigate("/cart")}
                 className="group flex w-full min-w-0 items-center gap-3 rounded-xl border border-gray-100 p-3 text-left transition hover:border-[#E9D6B1] hover:bg-[#FDF9F1] sm:gap-4 sm:p-5"
               >
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF2E2] text-[#F58A1F] sm:size-14">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF2E2] text-[#16264C] sm:size-14">
                   <ShoppingCart size={23} />
                 </div>
 
@@ -374,14 +374,14 @@ function Dashboard() {
                   <p className="text-sm font-semibold text-[#16264C] sm:text-base">
                     Your Cart
                   </p>
-                  <p className="mt-1 text-xs text-gray-400 sm:text-sm">
+                  <p className="mt-1 text-xs text-gray-600 sm:text-sm">
                     {cartCount} {cartCount === 1 ? "item" : "items"} added
                   </p>
                 </div>
 
                 <ArrowUpRight
                   size={20}
-                  className="shrink-0 text-gray-300 transition group-hover:text-[#F58A1F]"
+                  className="shrink-0 text-gray-300 transition group-hover:text-[#16264C]"
                 />
               </button>
 
@@ -397,7 +397,7 @@ function Dashboard() {
                   <p className="text-sm font-semibold text-[#16264C] sm:text-base">
                     Your Wishlist
                   </p>
-                  <p className="mt-1 text-xs text-gray-400 sm:text-sm">
+                  <p className="mt-1 text-xs text-gray-600 sm:text-sm">
                     {wishlistIds.length} saved{" "}
                     {wishlistIds.length === 1 ? "favourite" : "favourites"}
                   </p>
@@ -405,7 +405,7 @@ function Dashboard() {
 
                 <ArrowUpRight
                   size={20}
-                  className="shrink-0 text-gray-300 transition group-hover:text-[#F58A1F]"
+                  className="shrink-0 text-gray-300 transition group-hover:text-[#16264C]"
                 />
               </button>
 
@@ -421,21 +421,21 @@ function Dashboard() {
                   <p className="text-sm font-semibold text-[#16264C] sm:text-base">
                     Explore Products
                   </p>
-                  <p className="mt-1 text-xs text-gray-400 sm:text-sm">
+                  <p className="mt-1 text-xs text-gray-600 sm:text-sm">
                     Discover something you love.
                   </p>
                 </div>
 
                 <ArrowUpRight
                   size={20}
-                  className="shrink-0 text-gray-300 transition group-hover:text-[#F58A1F]"
+                  className="shrink-0 text-gray-300 transition group-hover:text-[#16264C]"
                 />
               </button>
             </div>
 
             <div className="mt-6 min-w-0 rounded-2xl bg-[#16264C] p-5 text-white sm:p-6">
-              <div className="flex items-center gap-2 text-[#E9D6B1]">
-                <Sparkles size={18} className="shrink-0 text-[#F58A1F]" />
+              <div className="flex items-center gap-2 text-[#16264C]">
+                <Sparkles size={18} className="shrink-0 text-[#16264C]" />
                 <span className="text-xs font-semibold uppercase tracking-wider">
                   A little inspiration
                 </span>
@@ -447,7 +447,7 @@ function Dashboard() {
 
               <button
                 onClick={() => navigate("/shop")}
-                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#F58A1F] transition hover:gap-3"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#16264C] transition hover:gap-3"
               >
                 Discover More
                 <ArrowRight size={17} />
@@ -507,7 +507,7 @@ function Dashboard() {
               onClick={() => setShowLogoutModal(false)}
               disabled={loggingOut}
               aria-label="Close logout dialog"
-              className="absolute right-4 top-4 rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-[#16264C] disabled:opacity-50 sm:right-5 sm:top-5"
+              className="absolute right-4 top-4 rounded-lg p-2 text-gray-600 transition hover:bg-gray-100 hover:text-[#16264C] disabled:opacity-50 sm:right-5 sm:top-5"
             >
               <X size={20} />
             </button>

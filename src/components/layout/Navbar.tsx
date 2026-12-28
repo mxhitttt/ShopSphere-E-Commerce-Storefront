@@ -112,9 +112,11 @@ function Navbar() {
     <>
       <div className="w-full min-w-0 bg-[#E9D6B1] px-[3px] py-2 text-[#16264C]">
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-[10px] font-semibold tracking-wide sm:text-xs">
-          <Truck size={15} className="shrink-0" />
+          <Truck size={15} aria-hidden="true" className="shrink-0" />
           <span>Free Shipping on Orders Above ₹999</span>
-          <span className="hidden text-[#F58A1F] sm:inline">•</span>
+          <span className="hidden text-[#16264C] sm:inline" aria-hidden="true">
+            •
+          </span>
           <span className="hidden sm:inline">
             Thoughtful Finds, Better Living.
           </span>
@@ -131,8 +133,12 @@ function Navbar() {
               className="group flex min-w-0 shrink items-center gap-2 sm:gap-3"
             >
               <img
-                src="/shopsphere-logo.png"
-                alt="ShopSphere logo"
+                src="/shopsphere-logo.webp"
+                alt=""
+                aria-hidden="true"
+                width={128}
+                height={128}
+                decoding="async"
                 className="h-8 w-8 shrink-0 rounded-full object-cover transition-transform duration-300 group-hover:rotate-6 sm:h-10 sm:w-10 lg:h-11 lg:w-11"
               />
 
@@ -140,13 +146,16 @@ function Navbar() {
                 <span className="block truncate font-serif text-base font-bold tracking-wide text-[#E9D6B1] sm:text-xl lg:text-[23px]">
                   ShopSphere
                 </span>
-                <span className="hidden text-[9px] font-medium uppercase tracking-[2px] text-white/65 min-[400px]:block">
+                <span className="hidden text-[9px] font-medium uppercase tracking-[2px] text-white/80 min-[400px]:block">
                   Thoughtful Living
                 </span>
               </div>
             </Link>
 
-            <nav className="hidden min-w-0 items-center gap-4 xl:flex 2xl:gap-5">
+            <nav
+              aria-label="Main navigation"
+              className="hidden min-w-0 items-center gap-4 xl:flex 2xl:gap-5"
+            >
               {navLinks.map(({ label, to, Icon }) => (
                 <NavLink
                   key={to}
@@ -155,8 +164,8 @@ function Navbar() {
                   className={({ isActive }) =>
                     `group relative flex shrink-0 items-center gap-1.5 py-3 text-[12px] font-medium transition-colors 2xl:text-[13px] ${
                       isActive
-                        ? "text-[#F58A1F]"
-                        : "text-white/85 hover:text-[#E9D6B1]"
+                        ? "text-[#E9D6B1]"
+                        : "text-white/90 hover:text-[#E9D6B1]"
                     }`
                   }
                 >
@@ -165,10 +174,12 @@ function Navbar() {
                       <Icon
                         size={15}
                         strokeWidth={isActive ? 2.5 : 1.8}
+                        aria-hidden="true"
                         className="transition-transform duration-200 group-hover:-translate-y-0.5"
                       />
                       <span>{label}</span>
                       <span
+                        aria-hidden="true"
                         className={`absolute bottom-1 left-0 h-[2px] rounded-full bg-[#F58A1F] transition-all duration-300 ${
                           isActive ? "w-full" : "w-0 group-hover:w-full"
                         }`}
@@ -189,20 +200,21 @@ function Navbar() {
                 }}
                 aria-label="Search products"
                 aria-expanded={searchOpen}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#F58A1F] sm:h-10 sm:w-10"
+                aria-controls="navbar-search"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#E9D6B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1] sm:h-10 sm:w-10"
               >
-                <Search size={19} />
+                <Search size={19} aria-hidden="true" />
               </button>
 
               <Link
                 to="/wishlist"
                 onClick={closeMenus}
-                aria-label="Wishlist"
-                className="relative hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#F58A1F] sm:flex"
+                aria-label={`Wishlist${wishlistIds.length > 0 ? `, ${wishlistIds.length} items` : ""}`}
+                className="relative hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#E9D6B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1] sm:flex"
               >
-                <Heart size={19} />
+                <Heart size={19} aria-hidden="true" />
                 {wishlistIds.length > 0 && (
-                  <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F58A1F] px-1 text-[10px] font-bold text-white">
+                  <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F58A1F] px-1 text-[10px] font-bold text-[#16264C]">
                     {wishlistIds.length}
                   </span>
                 )}
@@ -211,12 +223,12 @@ function Navbar() {
               <Link
                 to="/cart"
                 onClick={closeMenus}
-                aria-label="Shopping cart"
-                className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#F58A1F] sm:h-10 sm:w-10"
+                aria-label={`Shopping cart${cartCount > 0 ? `, ${cartCount} items` : ""}`}
+                className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#E9D6B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1] sm:h-10 sm:w-10"
               >
-                <ShoppingBag size={19} />
+                <ShoppingBag size={19} aria-hidden="true" />
                 {cartCount > 0 && (
-                  <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F58A1F] px-1 text-[10px] font-bold text-white">
+                  <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F58A1F] px-1 text-[10px] font-bold text-[#16264C]">
                     {cartCount}
                   </span>
                 )}
@@ -234,7 +246,8 @@ function Navbar() {
                       }}
                       aria-label="Open account menu"
                       aria-expanded={accountOpen}
-                      className="flex max-w-[190px] items-center gap-2 rounded-full border border-[#E9D6B1]/30 py-1.5 pl-1.5 pr-3 transition-colors hover:border-[#F58A1F]"
+                      aria-haspopup="true"
+                      className="flex max-w-[190px] items-center gap-2 rounded-full border border-[#E9D6B1]/40 py-1.5 pl-1.5 pr-3 transition-colors hover:border-[#F58A1F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1]"
                     >
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9D6B1] text-base font-bold text-[#16264C]">
                         {avatarLetter}
@@ -242,14 +255,14 @@ function Navbar() {
                       <span className="max-w-[100px] truncate text-sm font-semibold text-[#E9D6B1]">
                         {displayName}
                       </span>
-                      <ChevronDown size={15} className="shrink-0" />
+                      <ChevronDown size={15} aria-hidden="true" className="shrink-0 text-white" />
                     </button>
 
                     {accountOpen && (
                       <div className="absolute right-0 top-full mt-3 w-64 max-w-[calc(100vw-12px)] overflow-hidden rounded-xl border border-gray-200 bg-white py-2 text-[#16264C] shadow-2xl">
-                        <div className="border-b border-gray-100 px-4 py-3">
+                        <div className="border-b border-gray-200 px-4 py-3">
                           <p className="truncate font-semibold">{displayName}</p>
-                          <p className="truncate text-xs text-gray-500">
+                          <p className="truncate text-xs text-gray-600">
                             {user.email}
                           </p>
                         </div>
@@ -257,18 +270,18 @@ function Navbar() {
                         <Link
                           to="/dashboard"
                           onClick={closeMenus}
-                          className="flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors hover:bg-[#E9D6B1]/40"
+                          className="flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors hover:bg-[#E9D6B1]/40 focus-visible:bg-[#E9D6B1]/40"
                         >
-                          <LayoutDashboard size={18} />
+                          <LayoutDashboard size={18} aria-hidden="true" />
                           My Dashboard
                         </Link>
 
                         <button
                           type="button"
                           onClick={handleLogout}
-                          className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+                          className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-medium text-red-700 transition-colors hover:bg-red-50 focus-visible:bg-red-50"
                         >
-                          <LogOut size={18} />
+                          <LogOut size={18} aria-hidden="true" />
                           Logout
                         </button>
                       </div>
@@ -278,9 +291,9 @@ function Navbar() {
                   <Link
                     to="/login"
                     onClick={closeMenus}
-                    className="flex items-center gap-2 rounded-full border border-[#E9D6B1]/50 px-4 py-2.5 text-sm font-semibold text-[#E9D6B1] transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:text-white"
+                    className="flex items-center gap-2 rounded-full border border-[#E9D6B1]/70 px-4 py-2.5 text-sm font-semibold text-[#E9D6B1] transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:text-[#16264C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1]"
                   >
-                    <UserRound size={17} />
+                    <UserRound size={17} aria-hidden="true" />
                     <span>Login / Register</span>
                   </Link>
                 )}
@@ -291,12 +304,12 @@ function Navbar() {
                 onClick={closeMenus}
                 aria-label={user ? "My account" : "Login"}
                 title={user ? "My account" : "Login"}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E9D6B1]/30 text-[#E9D6B1] transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:text-white sm:hidden"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E9D6B1]/50 text-[#E9D6B1] transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:text-[#16264C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1] sm:hidden"
               >
                 {user ? (
                   <span className="text-sm font-bold">{avatarLetter}</span>
                 ) : (
-                  <UserRound size={18} />
+                  <UserRound size={18} aria-hidden="true" />
                 )}
               </Link>
 
@@ -309,37 +322,64 @@ function Navbar() {
                 }}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/10 hover:text-[#F58A1F] xl:hidden sm:h-10 sm:w-10 ${
-                  menuOpen ? "bg-white/10 text-[#F58A1F]" : "text-white"
+                aria-controls="navbar-mobile-menu"
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/10 hover:text-[#E9D6B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1] xl:hidden sm:h-10 sm:w-10 ${
+                  menuOpen ? "bg-white/10 text-[#E9D6B1]" : "text-white"
                 }`}
               >
-                {menuOpen ? <X size={21} /> : <Menu size={24} />}
+                {menuOpen ? (
+                  <X size={21} aria-hidden="true" />
+                ) : (
+                  <Menu size={24} aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>
 
           {searchOpen && (
-            <div className="w-full min-w-0 border-t border-white/10 py-4">
+            <div
+              id="navbar-search"
+              className="w-full min-w-0 border-t border-white/10 py-4"
+            >
               <form
                 onSubmit={handleSearch}
+                role="search"
                 className="mx-auto flex w-full min-w-0 max-w-2xl items-center gap-2 rounded-xl bg-white px-3 py-2 sm:gap-3 sm:px-4"
               >
-                <Search size={19} className="shrink-0 text-[#16264C]" />
-             <input type="search" value={searchValue} onChange={(event) => setSearchValue(event.target.value)} placeholder="Search products, categories..." autoFocus style={{ color: "#16264C", WebkitTextFillColor: "#16264C", opacity: 1 }} className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#16264C] caret-[#F58A1F] outline-none placeholder:text-gray-400" />
+                <Search
+                  size={19}
+                  aria-hidden="true"
+                  className="shrink-0 text-[#16264C]"
+                />
+                <label htmlFor="navbar-search-input" className="sr-only">
+                  Search products and categories
+                </label>
+                <input
+                  id="navbar-search-input"
+                  type="search"
+                  value={searchValue}
+                  onChange={(event) => setSearchValue(event.target.value)}
+                  placeholder="Search products, categories..."
+                  autoFocus
+                  className="min-w-0 flex-1 bg-transparent py-2 text-sm text-[#16264C] caret-[#F58A1F] outline-none placeholder:text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16264C]"
+                />
                 <button
                   type="submit"
-                  className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[#F58A1F] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#16264C] sm:gap-2 sm:px-4 sm:text-sm"
+                  className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[#F58A1F] px-3 py-2 text-xs font-semibold text-[#16264C] transition-colors hover:bg-[#E9D6B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16264C] sm:gap-2 sm:px-4 sm:text-sm"
                 >
                   Search
-                  <ArrowRight size={15} />
+                  <ArrowRight size={15} aria-hidden="true" />
                 </button>
               </form>
             </div>
           )}
 
           {menuOpen && (
-            <div className="w-full min-w-0 border-t border-white/10 py-4 xl:hidden">
-              <nav className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">
+            <div
+              id="navbar-mobile-menu"
+              className="w-full min-w-0 border-t border-white/10 py-4 xl:hidden"
+            >
+              <nav aria-label="Mobile navigation" className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">
                 {navLinks.map(({ label, to, Icon }) => (
                   <NavLink
                     key={to}
@@ -347,14 +387,14 @@ function Navbar() {
                     end={to === "/"}
                     onClick={closeMenus}
                     className={({ isActive }) =>
-                      `flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium transition-colors ${
+                      `flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1] ${
                         isActive
-                          ? "bg-[#F58A1F] text-white"
-                          : "text-white/85 hover:bg-white/10 hover:text-[#E9D6B1]"
+                          ? "bg-[#F58A1F] text-[#16264C]"
+                          : "text-white/90 hover:bg-white/10 hover:text-[#E9D6B1]"
                       }`
                     }
                   >
-                    <Icon size={18} className="shrink-0" />
+                    <Icon size={18} aria-hidden="true" className="shrink-0" />
                     <span className="truncate">{label}</span>
                   </NavLink>
                 ))}
@@ -362,12 +402,12 @@ function Navbar() {
                 <NavLink
                   to="/wishlist"
                   onClick={closeMenus}
-                  className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-[#E9D6B1]"
+                  className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-[#E9D6B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1]"
                 >
-                  <Heart size={18} className="shrink-0" />
+                  <Heart size={18} aria-hidden="true" className="shrink-0" />
                   <span className="truncate">My Wishlist</span>
                   {wishlistIds.length > 0 && (
-                    <span className="ml-auto rounded-full bg-[#F58A1F] px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="ml-auto rounded-full bg-[#F58A1F] px-2 py-0.5 text-[10px] font-bold text-[#16264C]">
                       {wishlistIds.length}
                     </span>
                   )}
@@ -376,12 +416,12 @@ function Navbar() {
                 <NavLink
                   to="/cart"
                   onClick={closeMenus}
-                  className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-[#E9D6B1]"
+                  className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-[#E9D6B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1]"
                 >
-                  <ShoppingBag size={18} className="shrink-0" />
+                  <ShoppingBag size={18} aria-hidden="true" className="shrink-0" />
                   <span className="truncate">My Cart</span>
                   {cartCount > 0 && (
-                    <span className="ml-auto rounded-full bg-[#F58A1F] px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="ml-auto rounded-full bg-[#F58A1F] px-2 py-0.5 text-[10px] font-bold text-[#16264C]">
                       {cartCount}
                     </span>
                   )}
@@ -392,7 +432,7 @@ function Navbar() {
                     <NavLink
                       to="/dashboard"
                       onClick={closeMenus}
-                      className="col-span-2 flex min-w-0 items-center gap-3 rounded-xl bg-white/10 px-3 py-3 text-sm font-medium text-[#E9D6B1] transition-colors hover:bg-white/15 sm:col-span-3"
+                      className="col-span-2 flex min-w-0 items-center gap-3 rounded-xl bg-white/10 px-3 py-3 text-sm font-medium text-[#E9D6B1] transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1] sm:col-span-3"
                     >
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E9D6B1] font-bold text-[#16264C]">
                         {avatarLetter}
@@ -400,15 +440,15 @@ function Navbar() {
                       <span className="min-w-0 flex-1 truncate">
                         {displayName} · My Dashboard
                       </span>
-                      <LayoutDashboard size={18} className="shrink-0" />
+                      <LayoutDashboard size={18} aria-hidden="true" className="shrink-0" />
                     </NavLink>
 
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium text-red-300 transition-colors hover:bg-white/10"
+                      className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium text-red-200 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1]"
                     >
-                      <LogOut size={18} className="shrink-0" />
+                      <LogOut size={18} aria-hidden="true" className="shrink-0" />
                       Logout
                     </button>
                   </>
@@ -416,9 +456,9 @@ function Navbar() {
                   <NavLink
                     to="/login"
                     onClick={closeMenus}
-                    className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-[#E9D6B1]"
+                    className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-3.5 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-[#E9D6B1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D6B1]"
                   >
-                    <UserRound size={18} className="shrink-0" />
+                    <UserRound size={18} aria-hidden="true" className="shrink-0" />
                     Login / Register
                   </NavLink>
                 )}
@@ -443,7 +483,7 @@ function Navbar() {
             className="relative w-full max-w-[420px] overflow-hidden rounded-2xl border border-[#E9D6B1]/70 bg-white shadow-[0_25px_80px_rgba(0,0,0,0.25)]"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="h-1.5 w-full bg-[#E9D6B1]">
+            <div className="h-1.5 w-full bg-[#E9D6B1]" aria-hidden="true">
               <div className="h-full w-1/3 rounded-r-full bg-[#F58A1F]" />
             </div>
 
@@ -452,18 +492,18 @@ function Navbar() {
               onClick={() => setLogoutOpen(false)}
               disabled={logoutLoading}
               aria-label="Close logout confirmation"
-              className="absolute right-3 top-4 flex h-9 w-9 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-gray-100 hover:text-[#16264C] disabled:opacity-40 sm:right-4 sm:top-5"
+              className="absolute right-3 top-4 flex h-9 w-9 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100 hover:text-[#16264C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16264C] disabled:opacity-40 sm:right-4 sm:top-5"
             >
-              <X size={19} />
+              <X size={19} aria-hidden="true" />
             </button>
 
             <div className="px-5 pb-6 pt-8 text-center sm:px-9 sm:pb-9 sm:pt-9">
               <div className="mx-auto mb-5 flex h-[68px] w-[68px] items-center justify-center rounded-full border-[6px] border-[#E9D6B1]/50 bg-[#F8F4EB] text-[#16264C] sm:h-[76px] sm:w-[76px]">
-                <LogOut size={27} strokeWidth={1.8} />
+                <LogOut size={27} strokeWidth={1.8} aria-hidden="true" />
               </div>
 
-              <div className="mb-2 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[2px] text-[#F58A1F]">
-                <ShieldCheck size={13} />
+              <div className="mb-2 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[2px] text-[#16264C]">
+                <ShieldCheck size={13} aria-hidden="true" />
                 Account Security
               </div>
 
@@ -476,14 +516,17 @@ function Navbar() {
 
               <p
                 id="logout-description"
-                className="mx-auto mt-3 max-w-[300px] text-sm leading-6 text-gray-500"
+                className="mx-auto mt-3 max-w-[300px] text-sm leading-6 text-gray-700"
               >
                 Are you sure you want to sign out of your ShopSphere account?
                 You can always come back anytime.
               </p>
 
               {logoutError && (
-                <div className="mt-5 break-words rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-left text-sm text-red-600">
+                <div
+                  role="alert"
+                  className="mt-5 break-words rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm text-red-700"
+                >
                   {logoutError}
                 </div>
               )}
@@ -493,7 +536,7 @@ function Navbar() {
                   type="button"
                   disabled={logoutLoading}
                   onClick={() => setLogoutOpen(false)}
-                  className="rounded-xl border border-[#16264C]/15 bg-white px-2 py-3 text-xs font-semibold text-[#16264C] transition-colors hover:border-[#16264C]/30 hover:bg-[#F8F7F4] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
+                  className="rounded-xl border border-[#16264C]/20 bg-white px-2 py-3 text-xs font-semibold text-[#16264C] transition-colors hover:border-[#16264C]/40 hover:bg-[#F8F7F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16264C] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
                 >
                   Stay Here
                 </button>
@@ -502,23 +545,23 @@ function Navbar() {
                   type="button"
                   disabled={logoutLoading}
                   onClick={confirmLogout}
-                  className="flex items-center justify-center gap-1.5 rounded-xl bg-[#16264C] px-2 py-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#243b70] disabled:cursor-not-allowed disabled:opacity-60 sm:gap-2 sm:px-4 sm:text-sm"
+                  className="flex items-center justify-center gap-1.5 rounded-xl bg-[#16264C] px-2 py-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#243b70] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16264C] disabled:cursor-not-allowed disabled:opacity-60 sm:gap-2 sm:px-4 sm:text-sm"
                 >
                   {logoutLoading ? (
                     <>
-                      <LoaderCircle size={15} className="animate-spin" />
+                      <LoaderCircle size={15} aria-hidden="true" className="animate-spin" />
                       Signing Out
                     </>
                   ) : (
                     <>
-                      <LogOut size={15} />
+                      <LogOut size={15} aria-hidden="true" />
                       Yes, Logout
                     </>
                   )}
                 </button>
               </div>
 
-              <p className="mt-5 text-[10px] font-medium tracking-wide text-gray-400 sm:text-[11px]">
+              <p className="mt-5 text-[10px] font-medium tracking-wide text-gray-700 sm:text-[11px]">
                 THANK YOU FOR SHOPPING WITH US
               </p>
             </div>

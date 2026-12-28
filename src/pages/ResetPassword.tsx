@@ -90,7 +90,7 @@ function ResetPassword() {
   if (checkingSession) {
     return (
       <div className="flex min-h-[75vh] items-center justify-center bg-[#F8F6F1]">
-        <LoaderCircle className="h-8 w-8 animate-spin text-[#F58A1F]" />
+        <LoaderCircle className="h-8 w-8 animate-spin text-[#16264C]" />
       </div>
     );
   }
@@ -102,7 +102,7 @@ function ResetPassword() {
           to="/"
           className="mb-8 flex items-center justify-center gap-2 text-2xl font-bold text-[#16264C]"
         >
-          <ShoppingBag className="h-7 w-7 text-[#F58A1F]" />
+          <ShoppingBag className="h-7 w-7 text-[#16264C]" />
           <span className="font-serif">ShopSphere</span>
         </Link>
 
@@ -130,7 +130,7 @@ function ResetPassword() {
           </div>
         ) : !validSession ? (
           <div className="text-center">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-orange-50 text-[#F58A1F]">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-orange-50 text-[#16264C]">
               <AlertCircle size={32} />
             </div>
 
@@ -153,7 +153,7 @@ function ResetPassword() {
         ) : (
           <>
             <div className="mb-7 text-center">
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F58A1F]/10 text-[#F58A1F]">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F58A1F]/10 text-[#16264C]">
                 <LockKeyhole size={30} />
               </div>
 
@@ -186,14 +186,14 @@ function ResetPassword() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#16264C]"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 hover:text-[#16264C]"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                   </button>
                 </div>
 
-                <p className="mt-2 text-xs text-gray-400">
+                <p className="mt-2 text-xs text-gray-600">
                   Use at least 8 characters.
                 </p>
               </div>
@@ -221,7 +221,7 @@ function ResetPassword() {
                     onClick={() =>
                       setShowConfirmPassword(!showConfirmPassword)
                     }
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#16264C]"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 hover:text-[#16264C]"
                     aria-label={
                       showConfirmPassword ? "Hide password" : "Show password"
                     }

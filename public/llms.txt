@@ -1,0 +1,33 @@
+
+# ShopSphere
+
+> ShopSphere is an e-commerce storefront designed to help users discover thoughtfully selected products and enjoy a seamless shopping experience.
+
+## Website
+
+- Homepage: https://shopsphere-e-commerce-storefront-2.onrender.com/
+
+## About ShopSphere
+
+ShopSphere is a frontend e-commerce website focused on product discovery, browsing, and a user-friendly shopping experience.
+
+## Main Features
+
+- Product discovery and browsing
+- Product categories and filtering
+- Product details
+- Product reviews
+- Shopping cart experience
+- Responsive user interface
+
+## Important URLs
+
+- [Homepage](https://shopsphere-e-commerce-storefront-2.onrender.com/)
+- [Robots.txt](https://shopsphere-e-commerce-storefront-2.onrender.com/robots.txt)
+- [Sitemap](https://shopsphere-e-commerce-storefront-2.onrender.com/sitemap.xml)
+
+## Usage Guidelines
+
+- Use publicly accessible pages for website discovery.
+- Do not assume access to private user information.
+- Respect website access restrictions and applicable policies.

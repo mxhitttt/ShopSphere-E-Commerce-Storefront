@@ -2,6 +2,10 @@
 import { Heart, ShoppingBag, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Product } from "../../data/products";
+import {
+  getOptimizedImageUrl,
+  getResponsiveImageSrcSet,
+} from "../../utils/optimizedImage";
 
 interface ProductCardProps {
   product: Product;
@@ -23,11 +27,13 @@ function ProductCard({
       <div className="relative bg-[#E9D6B1]/40">
         <Link
           to={`/product/${product.id}`}
-          className="flex aspect-square w-full items-center justify-center overflow-hidden p-3 sm:p-4"
+          className="flex aspect-square w-full items-center justify-center overflow-hidden p-3 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#16264C] sm:p-4"
           aria-label={`View ${product.name}`}
         >
           <img
-            src={product.image}
+            src={getOptimizedImageUrl(product.image, 320)}
+            srcSet={getResponsiveImageSrcSet(product.image)}
+            sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 20vw"
             alt={product.name}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
@@ -40,14 +46,19 @@ function ProductCard({
           type="button"
           onClick={() => onToggleWishlist(product.id)}
           aria-label={
-            isWishlisted ? "Remove from wishlist" : "Add to wishlist"
+            isWishlisted
+              ? `Remove ${product.name} from wishlist`
+              : `Add ${product.name} to wishlist`
           }
           aria-pressed={isWishlisted}
-          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#E9D6B1] bg-white text-[#16264C] shadow-sm transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F]"
+          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#E9D6B1] bg-white text-[#16264C] shadow-sm transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16264C]"
         >
           <Heart
             size={17}
-            className={isWishlisted ? "fill-[#F58A1F] text-[#F58A1F]" : ""}
+            aria-hidden="true"
+            className={
+              isWishlisted ? "fill-[#F58A1F] text-[#16264C]" : ""
+            }
           />
         </button>
 
@@ -57,20 +68,27 @@ function ProductCard({
       </div>
 
       <div className="flex min-w-0 flex-col gap-2 p-3 sm:p-4">
-        <Link to={`/product/${product.id}`} className="min-w-0">
+        <Link
+          to={`/product/${product.id}`}
+          className="min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16264C]"
+        >
           <h3
             title={product.name}
-            className="line-clamp-2 min-h-[2.5rem] text-sm font-medium leading-5 text-[#16264C] transition-colors group-hover:text-[#F58A1F] sm:text-base"
+            className="line-clamp-2 min-h-[2.5rem] text-sm font-medium leading-5 text-[#16264C] transition-colors group-hover:text-[#16264C] sm:text-base"
           >
             {product.name}
           </h3>
         </Link>
 
         {product.rating > 0 && (
-          <div className="flex items-center gap-1 text-xs text-[#16264C]/75 sm:text-sm">
+          <div
+            className="flex items-center gap-1 text-xs text-[#16264C] sm:text-sm"
+            aria-label={`Rating: ${product.rating}`}
+          >
             <Star
               size={14}
-              className="shrink-0 fill-[#F58A1F] text-[#F58A1F]"
+              aria-hidden="true"
+              className="shrink-0 fill-[#F58A1F] text-[#16264C]"
             />
             <span>{product.rating}</span>
           </div>
@@ -85,9 +103,9 @@ function ProductCard({
         <button
           type="button"
           onClick={() => onAddToCart(product)}
-          className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F58A1F] px-3 py-2.5 text-xs font-semibold text-[#16264C] transition-colors hover:bg-[#16264C] hover:text-white sm:text-sm"
+          className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#F58A1F] px-3 py-2.5 text-xs font-semibold text-[#16264C] transition-colors hover:bg-[#16264C] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16264C] sm:text-sm"
         >
-          <ShoppingBag size={16} />
+          <ShoppingBag size={16} aria-hidden="true" />
           Add to Cart
         </button>
       </div>

@@ -1,0 +1,56 @@
+
+{
+  "@context": "https://agenticresourcediscovery.org/context/v1",
+  "entries": [
+    {
+      "identifier": "urn:air:shopsphere.onrender.com:website:storefront",
+      "displayName": "ShopSphere E-Commerce Storefront",
+      "type": "text/html",
+      "url": "https://shopsphere-e-commerce-storefront-2.onrender.com/",
+      "description": "ShopSphere is a frontend e-commerce storefront for discovering and exploring thoughtfully selected products.",
+      "representativeQueries": [
+        "Explore products on ShopSphere",
+        "Browse the ShopSphere online store",
+        "Discover products and read customer reviews on ShopSphere"
+      ],
+      "capabilities": [
+        "product-discovery",
+        "product-browsing",
+        "product-reviews"
+      ]
+    },
+    {
+      "identifier": "urn:air:shopsphere.onrender.com:documentation:sitemap",
+      "displayName": "ShopSphere XML Sitemap",
+      "type": "application/xml",
+      "url": "https://shopsphere-e-commerce-storefront-2.onrender.com/sitemap.xml",
+      "description": "XML sitemap listing publicly discoverable ShopSphere pages.",
+      "representativeQueries": [
+        "Find indexed ShopSphere pages",
+        "Discover public ShopSphere URLs"
+      ]
+    },
+    {
+      "identifier": "urn:air:shopsphere.onrender.com:documentation:llms",
+      "displayName": "ShopSphere AI Instructions",
+      "type": "text/markdown",
+      "url": "https://shopsphere-e-commerce-storefront-2.onrender.com/llms.txt",
+      "description": "Markdown documentation describing ShopSphere for AI systems.",
+      "representativeQueries": [
+        "Read ShopSphere website information for AI agents",
+        "Understand ShopSphere website features"
+      ]
+    },
+    {
+      "identifier": "urn:air:shopsphere.onrender.com:documentation:robots",
+      "displayName": "ShopSphere Robots Policy",
+      "type": "text/plain",
+      "url": "https://shopsphere-e-commerce-storefront-2.onrender.com/robots.txt",
+      "description": "Crawler access instructions for ShopSphere.",
+      "representativeQueries": [
+        "Check ShopSphere crawler access rules",
+        "Find ShopSphere robots directives"
+      ]
+    }
+  ]
+}

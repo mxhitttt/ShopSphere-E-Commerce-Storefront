@@ -55,7 +55,7 @@ function AuthSuccessModal({
           type="button"
           onClick={onClose}
           aria-label="Close popup"
-          className="absolute right-4 top-4 rounded-full p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-900"
+          className="absolute right-4 top-4 rounded-full p-2 text-gray-600 transition hover:bg-gray-100 hover:text-gray-900"
         >
           <X size={20} />
         </button>
@@ -67,7 +67,7 @@ function AuthSuccessModal({
           </span>
         </div>
 
-        <p className="mt-7 text-xs font-bold uppercase tracking-[0.25em] text-[#F58A1F]">
+        <p className="mt-7 text-xs font-bold uppercase tracking-[0.25em] text-[#16264C]">
           ShopSphere
         </p>
 

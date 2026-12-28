@@ -113,7 +113,7 @@ function Shop() {
     <main className="min-h-screen w-full min-w-0 bg-white px-3 py-10 sm:px-5 sm:py-12">
       <div className="mx-auto w-full max-w-[1440px] min-w-0">
         <div className="mb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58A1F]">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#16264C]">
             Explore our collection
           </p>
 
@@ -178,14 +178,14 @@ function Shop() {
         </div>
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-[#16264C]/60">
+          <p className="text-sm text-[#16264C]">
             Showing {filteredProducts.length} products
           </p>
 
           <button
             type="button"
             onClick={clearFilters}
-            className="text-sm font-semibold text-[#F58A1F] hover:text-[#16264C]"
+            className="text-sm font-semibold text-[#16264C] hover:text-[#F58A1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F] focus-visible:ring-offset-2"
           >
             Clear filters
           </button>
@@ -204,14 +204,14 @@ function Shop() {
               No Products Found
             </h2>
 
-            <p className="mt-2 text-sm text-[#16264C]/60">
+            <p className="mt-2 text-sm text-[#16264C]">
               Try another product name, brand or category.
             </p>
 
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-5 rounded-md bg-[#F58A1F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#16264C]"
+              className="mt-5 rounded-md bg-[#F58A1F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#16264C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58A1F] focus-visible:ring-offset-2"
             >
               Clear Search
             </button>

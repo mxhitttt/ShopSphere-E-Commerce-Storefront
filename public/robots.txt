@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://shopsphere-e-commerce-storefront-2.onrender.com/sitemap.xml

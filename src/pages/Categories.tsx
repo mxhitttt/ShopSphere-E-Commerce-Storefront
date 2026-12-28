@@ -30,7 +30,7 @@ function Categories() {
     <main className="min-h-screen w-full bg-white px-[2px] pb-14 pt-9 sm:pt-12">
       <div className="mx-auto w-full max-w-[1600px]">
         <section className="mb-9 border-b border-[#E9D6B1] px-3 pb-8 sm:mb-12 sm:px-5 sm:pb-10">
-          <p className="text-xs font-bold tracking-[0.16em] text-[#F58A1F]">
+          <p className="text-xs font-bold tracking-[0.16em] text-[#16264C]">
             SHOP BY CATEGORY
           </p>
 
@@ -86,7 +86,7 @@ function Categories() {
                     <ArrowUpRight
                       size={17}
                       strokeWidth={1.8}
-                      className="text-[#16264C]/40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#F58A1F]"
+                      className="text-[#16264C]/40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#16264C]"
                     />
                   </div>
 

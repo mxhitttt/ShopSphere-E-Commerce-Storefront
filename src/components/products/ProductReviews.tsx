@@ -116,7 +116,7 @@ function ProductReviews({ productId }: ProductReviewsProps) {
       <div className="mx-auto w-full max-w-7xl min-w-0 px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[2px] text-[#F58A1F]">
+            <p className="text-xs font-bold uppercase tracking-[2px] text-[#16264C]">
               Customer Feedback
             </p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-[#16264C] sm:text-3xl">
@@ -161,7 +161,7 @@ function ProductReviews({ productId }: ProductReviewsProps) {
               </span>
 
               <div>
-                <div className="flex items-center gap-0.5 text-[#F58A1F]">
+                <div className="flex items-center gap-0.5 text-[#16264C]">
                   {Array.from({ length: 5 }, (_, index) => (
                     <Star
                       key={index}
@@ -192,7 +192,7 @@ function ProductReviews({ productId }: ProductReviewsProps) {
                     <Star
                       size={13}
                       fill="currentColor"
-                      className="text-[#F58A1F]"
+                      className="text-[#16264C]"
                     />
                   </span>
 
@@ -229,7 +229,7 @@ function ProductReviews({ productId }: ProductReviewsProps) {
               <div className="flex min-h-48 items-center justify-center rounded-2xl border border-gray-200">
                 <LoaderCircle
                   size={26}
-                  className="animate-spin text-[#F58A1F]"
+                  className="animate-spin text-[#16264C]"
                 />
               </div>
             ) : reviews.length === 0 ? (
@@ -264,7 +264,7 @@ function ProductReviews({ productId }: ProductReviewsProps) {
                             <p className="truncate text-sm font-bold text-[#16264C]">
                               {review.reviewer_name}
                             </p>
-                            <p className="mt-0.5 text-xs text-gray-400">
+                            <p className="mt-0.5 text-xs text-gray-600">
                               {formatDate(review.created_at)}
                             </p>
                           </div>
@@ -290,7 +290,7 @@ function ProductReviews({ productId }: ProductReviewsProps) {
                               onClick={() => handleDelete(review.id)}
                               disabled={deletingId === review.id}
                               aria-label="Delete your review"
-                              className="flex h-9 w-9 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                              className="flex h-9 w-9 items-center justify-center rounded-full text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                             >
                               {deletingId === review.id ? (
                                 <LoaderCircle
@@ -305,7 +305,7 @@ function ProductReviews({ productId }: ProductReviewsProps) {
                         )}
                       </div>
 
-                      <div className="mt-4 flex items-center gap-1 text-[#F58A1F]">
+                      <div className="mt-4 flex items-center gap-1 text-[#16264C]">
                         {Array.from({ length: 5 }, (_, index) => (
                           <Star
                             key={index}

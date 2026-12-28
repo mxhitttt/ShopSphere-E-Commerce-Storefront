@@ -25,7 +25,7 @@ function Checkout() {
     return (
       <main className="grid min-h-[60vh] w-full min-w-0 place-items-center px-4 py-12 text-center">
         <div className="w-full max-w-md min-w-0">
-          <ShoppingBag size={44} className="mx-auto text-gray-400 sm:h-12 sm:w-12" />
+          <ShoppingBag size={44} className="mx-auto text-gray-600 sm:h-12 sm:w-12" />
 
           <h1 className="mt-5 text-2xl font-bold text-gray-900 sm:text-3xl">
             Your cart is empty

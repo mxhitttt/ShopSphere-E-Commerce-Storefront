@@ -24,7 +24,7 @@
   --color-orange: #f58a1f;
   --color-cream: #e9d6b1;
   --color-text: #172033;
-  --color-muted: #64748b;
+  --color-muted: #475569;
   --color-border: #e2e8f0;
 
   --page-width: 1440px;
@@ -140,7 +140,7 @@ a {
 
 input::placeholder,
 textarea::placeholder {
-  color: #94a3b8;
+  color: #64748b;
   opacity: 1;
 }
 

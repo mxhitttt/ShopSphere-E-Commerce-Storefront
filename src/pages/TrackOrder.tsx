@@ -20,7 +20,7 @@ function TrackOrder() {
           <PackageSearch className="h-12 w-12 text-[#16264C]" strokeWidth={1.5} />
         </div>
 
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#F58A1F]">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#16264C]">
           Order Tracking
         </p>
 
@@ -39,7 +39,7 @@ function TrackOrder() {
           <button
             type="button"
             onClick={handleGoBack}
-            className="inline-flex items-center justify-center gap-2 rounded-md border border-[#16264C] px-6 py-3 text-sm font-semibold text-[#16264C] transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:text-white"
+            className="inline-flex items-center justify-center gap-2 rounded-md border border-[#16264C] px-6 py-3 text-sm font-semibold text-[#16264C] transition-colors hover:border-[#F58A1F] hover:bg-[#F58A1F] hover:text-[#101010]"
           >
             <ArrowLeft size={17} />
             Go Back

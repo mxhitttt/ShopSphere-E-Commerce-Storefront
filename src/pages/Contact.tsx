@@ -102,13 +102,13 @@ function Contact() {
         <section className="relative mb-10 overflow-hidden border-b border-[#E9D6B1] pb-9 sm:mb-12 sm:pb-11">
           <div className="absolute right-0 top-0 hidden h-28 w-28 rounded-full border-[18px] border-[#E9D6B1]/30 sm:block" />
 
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-[#F58A1F]">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-[#16264C]">
             We're Here to Help
           </p>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
             Let's start a
-            <span className="text-[#F58A1F]"> conversation.</span>
+            text-[#16264C]<span className="text-[#16264C]"> conversation.</span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-sm leading-7 text-[#16264C]/70 sm:text-base">
@@ -188,7 +188,7 @@ function Contact() {
           <section className="w-full border border-[#E9D6B1] bg-white p-[21px] sm:p-[33px]">
             <div className="mb-8 flex items-start justify-between gap-4">
               <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F58A1F]">
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#16264C]">
                   Contact Form
                 </p>
 
@@ -196,7 +196,7 @@ function Contact() {
                   Send us a message
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-[#16264C]/60">
+                <p className="mt-2 text-sm leading-6 text-[#16264C]">
                   Fill in the details and we'll get back to you.
                 </p>
               </div>
@@ -213,7 +213,7 @@ function Contact() {
                     htmlFor="name"
                     className="mb-2 block text-sm font-semibold"
                   >
-                    Full Name <span className="text-[#F58A1F]">*</span>
+                    Full Name text-[#16264C]<span className="text-[#16264C]">*</span>
                   </label>
 
                   <input
@@ -235,7 +235,7 @@ function Contact() {
                     htmlFor="email"
                     className="mb-2 block text-sm font-semibold"
                   >
-                    Email Address <span className="text-[#F58A1F]">*</span>
+                    Email Address text-[#16264C]<span className="text-[#16264C]">*</span>
                   </label>
 
                   <input
@@ -258,7 +258,7 @@ function Contact() {
                   htmlFor="subject"
                   className="mb-2 block text-sm font-semibold"
                 >
-                  Subject <span className="text-[#F58A1F]">*</span>
+                  Subject text-[#16264C]<span className="text-[#16264C]">*</span>
                 </label>
 
                 <input
@@ -280,7 +280,7 @@ function Contact() {
                     htmlFor="message"
                     className="block text-sm font-semibold"
                   >
-                    Your Message <span className="text-[#F58A1F]">*</span>
+                    Your Message text-[#16264C]<span className="text-[#16264C]">*</span>
                   </label>
 
                   <span className="text-xs text-[#16264C]/45">
@@ -358,7 +358,7 @@ function Contact() {
 
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#16264C] transition-colors hover:text-[#F58A1F]"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#16264C] transition-colors hover:text-[#16264C]"
           >
             Explore Shop
             <ArrowRight size={17} />

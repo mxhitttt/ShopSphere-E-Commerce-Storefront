@@ -75,7 +75,7 @@ function Shipping() {
       <section className="border-b border-[#E9D6B1] px-4 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_0.75fr] lg:items-center">
           <div>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#F58A1F]">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#16264C]">
               Shipping Information
             </p>
 
@@ -100,7 +100,7 @@ function Shipping() {
 
               <Link
                 to="/address"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#E9D6B1] px-5 py-3 text-sm font-semibold text-[#16264C] transition-colors hover:border-[#F58A1F] hover:text-[#F58A1F]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#E9D6B1] px-5 py-3 text-sm font-semibold text-[#16264C] transition-colors hover:border-[#F58A1F] hover:text-[#16264C]"
               >
                 Manage Address
               </Link>
@@ -127,7 +127,7 @@ function Shipping() {
       <section className="px-4 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#F58A1F]">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#16264C]">
               Delivery Process
             </p>
 
@@ -155,7 +155,7 @@ function Shipping() {
                       <Icon size={23} />
                     </div>
 
-                    <span className="text-2xl font-bold text-[#F58A1F]/70">
+                    <span className="text-2xl font-bold text-[#16264C]/70">
                       {step.number}
                     </span>
                   </div>
@@ -175,7 +175,7 @@ function Shipping() {
       <section className="border-y border-[#E9D6B1] bg-[#E9D6B1]/20 px-4 py-16 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#F58A1F]">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#16264C]">
               Important Information
             </p>
 
@@ -190,7 +190,7 @@ function Shipping() {
 
           <div className="grid gap-5 md:grid-cols-3">
             <article className="rounded-xl border border-[#E9D6B1] bg-white p-6">
-              <Clock size={27} className="text-[#F58A1F]" />
+              <Clock size={27} className="text-[#16264C]" />
               <h3 className="mt-5 text-lg font-bold">
                 Delivery Estimates
               </h3>
@@ -201,7 +201,7 @@ function Shipping() {
             </article>
 
             <article className="rounded-xl border border-[#E9D6B1] bg-white p-6">
-              <MapPin size={27} className="text-[#F58A1F]" />
+              <MapPin size={27} className="text-[#16264C]" />
               <h3 className="mt-5 text-lg font-bold">
                 Correct Address
               </h3>
@@ -212,7 +212,7 @@ function Shipping() {
             </article>
 
             <article className="rounded-xl border border-[#E9D6B1] bg-white p-6">
-              <ShieldCheck size={27} className="text-[#F58A1F]" />
+              <ShieldCheck size={27} className="text-[#16264C]" />
               <h3 className="mt-5 text-lg font-bold">
                 Delivery Assistance
               </h3>
@@ -228,7 +228,7 @@ function Shipping() {
       <section className="px-4 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-9 text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#F58A1F]">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#16264C]">
               Frequently Asked Questions
             </p>
 
@@ -253,7 +253,7 @@ function Shipping() {
                     setOpenFaq(openFaq === index ? null : index)
                   }
                   aria-expanded={openFaq === index}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:text-[#F58A1F] sm:px-6"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:text-[#16264C] sm:px-6"
                 >
                   <span className="text-sm font-semibold sm:text-base">
                     {faq.question}
@@ -262,7 +262,7 @@ function Shipping() {
                   <ChevronDown
                     size={19}
                     className={`shrink-0 transition-transform ${
-                      openFaq === index ? "rotate-180 text-[#F58A1F]" : ""
+                      openFaq === index ? "rotate-180 text-[#16264C]" : ""
                     }`}
                   />
                 </button>

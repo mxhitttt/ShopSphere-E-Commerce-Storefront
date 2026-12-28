@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
-import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 
 function Login() {
@@ -82,6 +81,8 @@ function Login() {
     setResetLoading(true);
 
     try {
+      const { supabase } = await import("../lib/supabase");
+
       const { error } = await supabase.auth.resetPasswordForEmail(
         email.trim(),
         {
@@ -113,7 +114,7 @@ function Login() {
           <div className="flex items-center px-6 py-12 sm:px-10 lg:px-12">
             <div className="mx-auto w-full max-w-md">
               <Link to="/" className="mb-10 inline-flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-xl bg-[#16264C] text-[#E9D6B1]">
+                <span className="grid size-11 place-items-center rounded-xl bg-[#16264C] text-[#16264C]">
                   <ShoppingBag size={22} />
                 </span>
                 <span className="font-serif text-xl font-bold tracking-tight text-[#16264C]">
@@ -122,14 +123,14 @@ function Login() {
               </Link>
 
               <div className="mb-8">
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[#F58A1F]">
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[#16264C]">
                   Welcome back
                 </p>
 
                 <h1 className="font-serif text-4xl font-bold tracking-tight text-[#16264C] sm:text-5xl">
                   Sign in to
                   <br />
-                  <span className="text-[#F58A1F]">your account.</span>
+                  text-[#16264C]<span className="text-[#16264C]">your account.</span>
                 </h1>
 
                 <p className="mt-4 text-sm leading-7 text-gray-500">
@@ -159,7 +160,7 @@ function Login() {
 
               <div className="my-7 flex items-center gap-4">
                 <div className="h-px flex-1 bg-[#EAE7E0]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-400">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-600">
                   Or sign in with email
                 </span>
                 <div className="h-px flex-1 bg-[#EAE7E0]" />
@@ -172,7 +173,7 @@ function Login() {
                   </label>
 
                   <div className="group relative">
-                    <Mail size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 transition group-focus-within:text-[#F58A1F]" />
+                    <Mail size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 transition group-focus-within:text-[#16264C]" />
                     <input
                       id="email"
                       name="email"
@@ -183,7 +184,7 @@ function Login() {
                       onChange={(event) => setEmail(event.target.value)}
                       required
                       disabled={loading || googleLoading}
-                      className="w-full rounded-xl border border-[#E5E2DB] bg-[#FCFBF9] py-3.5 pl-12 pr-4 text-sm text-[#16264C] outline-none transition placeholder:text-gray-400 focus:border-[#F58A1F] focus:bg-white focus:ring-4 focus:ring-[#F58A1F]/10 disabled:opacity-60"
+                      className="w-full rounded-xl border border-[#E5E2DB] bg-[#FCFBF9] py-3.5 pl-12 pr-4 text-sm text-[#16264C] outline-none transition placeholder:text-gray-600 focus:border-[#F58A1F] focus:bg-white focus:ring-4 focus:ring-[#F58A1F]/10 disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -198,14 +199,14 @@ function Login() {
                       type="button"
                       onClick={handleForgotPassword}
                       disabled={resetLoading}
-                      className="text-xs font-bold text-[#F58A1F] transition hover:text-[#16264C] disabled:opacity-50"
+                      className="text-xs font-bold text-[#16264C] transition hover:text-[#16264C] disabled:opacity-50"
                     >
                       {resetLoading ? "Sending..." : "Forgot password?"}
                     </button>
                   </div>
 
                   <div className="group relative">
-                    <LockKeyhole size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 transition group-focus-within:text-[#F58A1F]" />
+                    <LockKeyhole size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 transition group-focus-within:text-[#16264C]" />
                     <input
                       id="password"
                       name="password"
@@ -216,14 +217,14 @@ function Login() {
                       onChange={(event) => setPassword(event.target.value)}
                       required
                       disabled={loading || googleLoading}
-                      className="w-full rounded-xl border border-[#E5E2DB] bg-[#FCFBF9] py-3.5 pl-12 pr-12 text-sm text-[#16264C] outline-none transition placeholder:text-gray-400 focus:border-[#F58A1F] focus:bg-white focus:ring-4 focus:ring-[#F58A1F]/10 disabled:opacity-60"
+                      className="w-full rounded-xl border border-[#E5E2DB] bg-[#FCFBF9] py-3.5 pl-12 pr-12 text-sm text-[#16264C] outline-none transition placeholder:text-gray-600 focus:border-[#F58A1F] focus:bg-white focus:ring-4 focus:ring-[#F58A1F]/10 disabled:opacity-60"
                     />
 
                     <button
                       type="button"
                       onClick={() => setShowPassword((current) => !current)}
                       aria-label={showPassword ? "Hide password" : "Show password"}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 transition hover:text-[#16264C]"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 transition hover:text-[#16264C]"
                     >
                       {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                     </button>
@@ -254,14 +255,14 @@ function Login() {
 
                 <p className="text-center text-sm text-gray-500">
                   Don't have an account?{" "}
-                  <Link to="/register" className="font-bold text-[#16264C] transition hover:text-[#F58A1F]">
+                  <Link to="/register" className="font-bold text-[#16264C] transition hover:text-[#16264C]">
                     Create Account
                   </Link>
                 </p>
               </form>
 
-              <div className="mt-7 flex items-center justify-center gap-2 text-xs text-gray-400">
-                <ShieldCheck size={15} className="text-[#F58A1F]" />
+              <div className="mt-7 flex items-center justify-center gap-2 text-xs text-gray-600">
+                <ShieldCheck size={15} className="text-[#16264C]" />
                 Your account is protected and secure.
               </div>
             </div>
@@ -273,14 +274,14 @@ function Login() {
             <div className="absolute -bottom-36 -left-36 size-[440px] rounded-full bg-[#F58A1F]/10 blur-2xl" />
 
             <div className="relative z-10">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#E9D6B1]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wider text-[#16264C]">
                 <Sparkles size={15} />
                 THE SHOPSPHERE EXPERIENCE
               </span>
 
               <h2 className="mt-10 max-w-lg font-serif text-5xl font-bold leading-[1.15] xl:text-6xl">
                 Good to see
-                <span className="block text-[#E9D6B1]">you again.</span>
+                <span className="block text-[#16264C]">you again.</span>
               </h2>
 
               <p className="mt-6 max-w-md text-sm leading-8 text-white/70">
@@ -291,14 +292,14 @@ function Login() {
 
             <div className="relative z-10 grid grid-cols-2 gap-4">
               <div className="rounded-2xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm">
-                <ShoppingBag className="mb-5 text-[#E9D6B1]" size={25} />
+                <ShoppingBag className="mb-5 text-[#16264C]" size={25} />
                 <p className="font-serif text-xl font-bold">Your Collection</p>
                 <p className="mt-2 text-xs leading-5 text-white/60">
                   Find products and collections you love.
                 </p>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm">
-                <CheckCircle2 className="mb-5 text-[#F58A1F]" size={25} />
+                <CheckCircle2 className="mb-5 text-[#16264C]" size={25} />
                 <p className="font-serif text-xl font-bold">Your Account</p>
                 <p className="mt-2 text-xs leading-5 text-white/60">
                   Keep your shopping experience organized.
@@ -325,7 +326,7 @@ function Login() {
               type="button"
               onClick={() => navigate("/", { replace: true })}
               aria-label="Close welcome popup"
-              className="absolute right-4 top-4 rounded-full p-2 text-gray-400 transition hover:bg-gray-100 hover:text-[#16264C]"
+              className="absolute right-4 top-4 rounded-full p-2 text-gray-600 transition hover:bg-gray-100 hover:text-[#16264C]"
             >
               <X size={20} />
             </button>
@@ -334,7 +335,7 @@ function Login() {
               <CheckCircle2 size={40} />
             </div>
 
-            <div className="mt-6 flex items-center justify-center gap-2 text-[#F58A1F]">
+            <div className="mt-6 flex items-center justify-center gap-2 text-[#16264C]">
               <Sparkles size={17} />
               <span className="text-[11px] font-bold uppercase tracking-[0.22em]">
                 ShopSphere

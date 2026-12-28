@@ -34,13 +34,13 @@ function About() {
 
         <section className="grid min-h-[570px] items-center gap-10 px-3 py-12 sm:px-5 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-20">
           <div>
-            <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#F58A1F] sm:text-sm">
+            <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#16264C] sm:text-sm">
               ABOUT SHOPSPHERE
             </p>
 
             <h1 className="max-w-2xl text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
               Shopping made simple.
-              <span className="block text-[#F58A1F]">
+              <span className="block text-[#16264C]">
                 Living made better.
               </span>
             </h1>
@@ -98,7 +98,7 @@ function About() {
                   </span>
                   <ArrowUpRight
                     size={16}
-                    className="shrink-0 text-[#F58A1F]"
+                    className="shrink-0 text-[#16264C]"
                   />
                 </div>
               </Link>
@@ -148,7 +148,7 @@ function About() {
         <section className="px-3 py-12 sm:px-5 sm:py-16 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-[#F58A1F]">
+              <p className="text-xs font-bold tracking-[0.18em] text-[#16264C]">
                 OUR MISSION
               </p>
 
@@ -168,7 +168,7 @@ function About() {
               <div className="border-l-4 border-[#2EAA75] pl-5">
                 <p className="text-2xl font-bold leading-snug text-white sm:text-3xl">
                   Simple to explore.
-                  <span className="block text-[#F58A1F]">
+                  <span className="block text-[#16264C]">
                     Easy to experience.
                   </span>
                 </p>
@@ -201,7 +201,7 @@ function About() {
 
             <Link
               to="/categories"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#F58A1F] hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#16264C] hover:text-white"
             >
               All Categories
               <ArrowUpRight size={17} />
@@ -242,7 +242,7 @@ function About() {
 
                   <ArrowUpRight
                     size={19}
-                    className="shrink-0 text-[#F58A1F] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+                    className="shrink-0 text-[#16264C] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
                   />
                 </div>
               </Link>
